@@ -239,7 +239,7 @@ $wishlist_ids = get_user_wishlist_ids($pdo);
                             <article class="product-card" data-reveal data-delay="<?php echo $delay; ?>">
                                 <div class="product-card-media">
                                     <a href="<?php echo BASE_URL; ?>/product.php?id=<?php echo $pid; ?>">
-                                        <img src="<?php echo e(asset_url($product['image'])); ?>" alt="<?php echo e($product['name']); ?>">
+                                        <img src="<?php echo e(asset_url($product['image'])); ?>" alt="<?php echo e($product['name']); ?>" loading="lazy" decoding="async">
                                     </a>
                                     <button type="button"
                                             class="wishlist-heart-btn <?php echo $is_wished ? 'is-wishlisted' : ''; ?>"
@@ -255,7 +255,8 @@ $wishlist_ids = get_user_wishlist_ids($pdo);
                                     <a href="<?php echo BASE_URL; ?>/product.php?id=<?php echo $pid; ?>" class="product-card-title">
                                         <?php echo e($product['name']); ?>
                                     </a>
-                                    <span class="product-card-brand"><?php echo e($product['brand']); ?> &middot; <?php echo e($product['category_name']); ?></span>
+                                    <span class="product-card-brand"><?php echo e($product['brand']); ?> &middot; <?php echo e($product['category_name']); ?> &middot; <?php echo e($product['fragrance_type']); ?></span>
+                                    <span class="product-card-notes"><?php echo e(preg_replace('/^(Top|Heart|Base)\s*:\s*/i', '', explode('|', $product['notes'])[0] ?? '')); ?></span>
 
                                     <div class="product-rating-line">
                                         <?php echo render_stars($product['avg_rating']); ?>
