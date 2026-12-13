@@ -1,1 +1,0 @@
-# ict-ecommerce-group6
