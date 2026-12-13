@@ -1,161 +1,209 @@
-# PARFUMANTO — Luxury Perfume E-Commerce Website (Group 6)
+# PARFUMANTO
 
-A beginner-friendly PHP & MySQL luxury perfume boutique for the University ICT **Group 6** project. It uses plain HTML, CSS, JavaScript, procedural PHP (PDO), and MySQL. Product names, prices, notes, and photos are stored in the database and in `assets/images/` — they are **not** loaded from the internet.
+**Group 6 semester project · Application of ICT (CS-181 / CS-181L), Fall 2026**  
+**BS Embedded Systems Security · National Cyber Security Academy · Air University, Islamabad**
 
----
+PARFUMANTO is a perfume boutique and e-commerce website built by seven students. It helps fragrance enthusiasts, first-time buyers and gift shoppers explore perfumes by brand, scent family and notes. Customers can build a bag, place a test order and follow its progress. Administrators manage the catalog, inventory, orders, articles and customer inquiries.
 
-## Project title
+The store uses a burgundy-and-ivory palette, warm bottle photography and editorial typography. The team built it with HTML, CSS, vanilla JavaScript, PHP and MySQL, and runs it on a local XAMPP server.
 
-**PARFUMANTO** — ICT E-Commerce Group 6 (`ict-ecommerce-group6`)
+![PARFUMANTO Home with its burgundy hero and perfume photograph](assets/screenshots/home.jpg)
 
----
+[Features](#storefront-and-admin-features) · [Team](#team-and-responsibilities) · [Setup](#run-on-windows-with-xampp) · [Architecture](#how-the-system-connects) · [Screenshots](#screenshots)
 
-## Members and roles
+## Storefront and admin features
 
-| Name | Role |
-| :--- | :--- |
-| **Zainab Abbas** | Project lead |
-| Athar Imran | Group member |
-| Shahzar Ali | Group member |
-| Sanaullah Kakar | Group member |
-| Ammara Basharat | Group member |
-| Ammara Sultan | Group member |
-| Pirah Qureshi | Group member |
+| Area | What it does |
+|---|---|
+| **Home** | Introduces the boutique, shows an image slider and reads four featured perfumes from the database on a fresh install. |
+| **About Us** | Presents the store story, mission, vision, and seven team members. |
+| **Shop and product details** | Starts with 12 sample perfumes. Customers can filter by category, brand, scent family or maximum price, search and sort the catalog, compare bottle sizes and prices, view fragrance notes and read reviews. |
+| **Journal** | Displays six sample articles from the database with covers, dates, previews and individual article pages. |
+| **Contact Us** | Shows the campus location, hours and map. JavaScript gives form feedback and PHP validates the submission before saving it for the admin. |
+| **Bag and checkout** | Supports a bag drawer, a full Bag page, quick product selection, quantity changes and totals. Guests can browse and build a bag. Signed-in customers can check out with Cash on Delivery, a sample bank receipt or the simulated card option. |
+| **Accounts and orders** | Customers can register, sign in, edit their profile, save favorites and view their own order history and tracking. Orders in **Order placed** or **Processing** can be cancelled, which restores stock. Signing out clears the session bag. |
+| **Admin** | Role-protected dashboard with inventory alerts, catalog search and filters, product and category management, quick stock updates, fulfilment and receipt review, Journal publishing, messages, subscribers and a read-only user list. |
 
-The About page lists all seven Group 6 members and the ICT CS181, Air University, BS Embedded Systems Security, and National Cyber Security Academy credits.
+**Quick admin example.** Open [Admin Products](http://localhost/ict-ecommerce-group6/admin/products.php), find a product, select **Edit**, change **Perfume Name** or **Price (USD)** and click **Save Changes**. Refresh Shop to see the result. Previous order items retain their recorded unit price.
 
----
+## Team and responsibilities
 
-## XAMPP location & URL
+Seven members contributed across the roles below.
 
-- **Folder:** `C:\xampp\htdocs\ict-ecommerce-group6`
-- **Website:** http://localhost/ict-ecommerce-group6
-- **phpMyAdmin:** http://localhost/phpmyadmin (database `group6_store`)
+### Project Lead and DevOps — Ms. Ammara Sultan
 
----
+- Coordinated the team’s work and brought the storefront, admin panel and database together into one project.
+- Managed local deployment and integration, including the XAMPP folder, database connection, SQL import and setup instructions.
 
-## XAMPP setup
+### Content and QA Lead — Ms. Pirah Qureshi
 
-This package uses `group6_store`. It leaves older databases such as
-`group6_Perfumestore` alone. Existing accounts and orders in those databases
-are not transferred to this demo database.
+- Prepared the Journal content and reviewed storefront copy and images for consistency.
+- Checked storefront, customer and admin workflows, including invalid form input, order tracking and responsive layouts. Organized screenshots and observed test results for the team.
 
-1. Copy the project folder into XAMPP so the path is `C:\xampp\htdocs\ict-ecommerce-group6`.
-2. Open the **XAMPP Control Panel** and click **Start** on **Apache** and **MySQL**.
-3. Import the database:
-   - Open http://localhost/phpmyadmin
-   - Click **Import**
-   - Choose `database.sql` from this project and click **Go**
-   - This creates `group6_store` with 13 tables and demo data. Select it in the sidebar and confirm that `products` contains 12 rows and `wishlist` is listed.
-   - You can import `database.sql` again. It creates missing tables and preserves existing rows. Demo rows are added only when the store tables are empty.
-4. Open `includes/db_connect.php` and confirm:
-   - host `localhost`
-   - user `root`
-   - password empty (`''`)
-   - database `group6_store`
-5. Open http://localhost/ict-ecommerce-group6
+### UI/UX Designer — Ms. Ammara Basharat
 
-### Update an existing Group 6 install
+- Established the burgundy-and-ivory palette, typography and perfume photography style used across the site.
+- Designed the Home layout, product cards, shared navigation and footer, and adapted layouts for desktop, tablet and phone screens.
 
-Import this version of `database.sql` once before opening the updated website.
-It adds the password recovery table and replaces the retired demo product
-with Amber No. 6 at the same product ID. If your existing database has all
-store tables except `password_recovery`, the app can add just that table on
-the first visit with XAMPP's default database user. If your database account
-cannot create tables, select `group6_store` in phpMyAdmin and import
-`setup/add-password-recovery.sql` using a database administrator account. Existing order rows and saved purchase
-prices are preserved. Old order screens that look up that product ID display
-the new catalog name.
+### Front-end Developer — Sanaullah Kakar
 
-### Admin catalog and inventory
+- Built the About and Contact pages, including the Group 6 roster, campus details, inquiry form and map.
+- Set up the form fields, labels and feedback so visitors can enter their details and understand when a submission needs correcting.
 
-Sign in as the demo administrator. Open **Admin → Products & Categories**,
-search the catalog for a product, and click **Edit**. Change **Perfume Name**
-and **Price (USD)**, then click **Save Changes**. The catalog also supports
-quick stock updates, search by product or brand, category and inventory
-filters, and featured-product selection. Use **Rename** beside a category
-to update its name without changing assigned products. The dashboard links
-directly to low-stock products (1–5 units) and out-of-stock items.
+### JavaScript Developer — Ms. Zainab Abbas
 
-### Password recovery on localhost
+- Built the browser interactions for live product search, the mobile menu, the Home slider and product details such as bottle-size selection.
+- Connected the shopping bag drawer to the full Bag page. Quantity changes, item removal and totals update as shoppers interact with the site.
+- Added form feedback and password visibility controls.
 
-Sign in and open **My Account → Password recovery code**. Confirm your
-current password, then save the one-time code somewhere private. Use **Forgot
-password?** on Sign In to enter your email, code and new password. This local
-installation uses a saved code and does not need an email service. Resetting
-your password uses up the code and signs out older sessions.
+### Back-end Developer — Shahzar Ali
 
-### Course submission
+- Built registration, sign-in, sign-out, account pages and one-time-code password recovery.
+- Connected search, cart, wishlist and newsletter requests to PHP sessions or the database.
+- Implemented checkout, customer-specific order history, tracking and cancellation. The server verifies stock and saves the order, line items, payment and tracking records together.
 
-The application uses the root `database.sql` for local setup. Include the same
-file at `database/database.sql` in the submission package. Keep the project
-folder named `ict-ecommerce-group6`.
+### Database Administrator — Athar Imran
 
-### Optional reset on your own laptop
+- Designed the tables and relationships for products, users, orders, payments, Journal posts and messages, and prepared the sample data and SQL installer.
+- Set up the admin workflows for product and category changes, inventory, orders and receipt review.
+- Checked that catalog edits reach the storefront and that checkout and cancellation keep order records and stock consistent.
 
-If you want an empty Group 6 demo, export any data you need first. Run
-`setup/reset_group6_store.sql` in phpMyAdmin, then import the included
-`database.sql`. The reset permanently deletes only `group6_store`, including
-its users and orders. For a normal install, use `database.sql` alone.
+## Run on Windows with XAMPP
 
-### Test logins
+You need XAMPP with **Apache, PHP 8.x, MySQL/MariaDB and phpMyAdmin**. The project uses PHP’s `pdo_mysql`, `mbstring` and `fileinfo` extensions. Edit the source in VS Code and run it through Apache.
 
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| Admin | `admin@parfumanto.com` | `Admin@123` |
+1. **Extract the project.** Put the **`ict-ecommerce-group6`** folder inside `C:\xampp\htdocs\`. Confirm that `C:\xampp\htdocs\ict-ecommerce-group6\index.php` is directly inside the project folder.
+2. **Start the services.** In XAMPP Control Panel, start **Apache** and **MySQL**.
+3. **Import the SQL.** Open [phpMyAdmin](http://localhost/phpmyadmin/). Select **Import → Choose File** and choose the project’s root **[`database.sql`](database.sql)**. The installer explicitly targets `group6_store`, creates missing tables and adds sample rows when the store tables are empty. A fresh import gives you **13 tables, 12 products, 4 featured perfumes, 3 categories, 6 posts and 3 sample users**.
+4. **Check the connection settings.** Open [`includes/db_connect.php`](includes/db_connect.php). The local defaults are shown below. Adjust the host, port or credentials if your XAMPP installation uses different settings.
+5. **Open the store.** Go to [http://localhost/ict-ecommerce-group6/](http://localhost/ict-ecommerce-group6/). Open Shop to confirm products and images load. XAMPP is the course deployment.
+
+| Setting | Default |
+|---|---|
+| Database | `group6_store` |
+| Host and port | `localhost`, `3306` |
+| Local database user | `root` |
+| Local database password | Empty on the default XAMPP setup |
+
+### Local sign-in
+
+| Role | Email | Sample password |
+|---|---|---|
+| Administrator | `admin@parfumanto.com` | `Admin@123` |
 | Customer | `claire@parfumanto.com` | `Customer@123` |
 | Customer | `julian@parfumanto.com` | `Customer@123` |
 
----
+After signing in as the admin, open [Admin Dashboard](http://localhost/ict-ecommerce-group6/admin/dashboard.php). Use separate browser profiles if you want an admin session and a customer session open at the same time.
 
-## How products work (no internet API)
+### Update and troubleshoot
 
-Each perfume is a row in the `products` table. The `image` column is a **local file path**, for example:
+- **Updating an existing copy?** Back up your project folder, replace it and import the latest [`database.sql`](database.sql) into `group6_store`. The normal installer preserves existing accounts and orders.
+- **Database or missing-table message?** Start MySQL and check `group6_store` in phpMyAdmin. If only the recovery table is missing and automatic setup fails, import [`setup/add-password-recovery.sql`](setup/add-password-recovery.sql) with `group6_store` selected.
+- **Page unstyled or unreachable?** Check the folder name, Apache port and `css/`, `js/` and `assets/images/` paths. Open the site through Apache and refresh.
+- **Need a fresh reset?** Export any data you need first. [`setup/reset_group6_store.sql`](setup/reset_group6_store.sql) deletes the Group 6 database. Import the main SQL file afterward.
 
-`assets/images/product-coco-mademoiselle.jpg`
+## How the system connects
 
-Those files sit in `assets/images/`. To add or change a perfume later:
+```mermaid
+flowchart LR
+    Browser["Browser: HTML, CSS, JavaScript"] <-->|"Pages, forms and JSON"| Web["Apache and PHP on XAMPP"]
+    Web <-->|"PDO queries and transactions"| DB[("MySQL: group6_store")]
+    Web <--> Session["PHP session: sign-in and shopping bag"]
+```
 
-1. Put the photo in `assets/images/`
-2. Update the row in Admin → Products or phpMyAdmin. Update the SQL seed separately if future installations should use the new photo.
+- **Browse.** When Shop opens, PHP reads products and categories through PDO and renders HTML. The live search overlay calls [`api.php`](api.php) with `fetch()` and displays the JSON results. Newsletter signup and wishlist controls also call this local API.
+- **Build a bag.** JavaScript sends add, update and remove requests to PHP. The bag is stored in the session, so the full Bag page and drawer use the same selection.
+- **Place an order.** PHP verifies the session, validates the form and recalculates prices and stock on the server. A database transaction saves the order, items, payment and initial tracking event and reduces stock.
+- **Manage it.** Admin pages check the signed-in role before changing catalog or order data. Product edits appear on the next Shop load. Cancelling an eligible order updates its status and restores stock in a transaction.
 
-`api.php` is only a small PHP file on *this* website. It reads the cart, search box, wishlist, and newsletter from MySQL/session. It does **not** fetch products from outside.
+### Database and storage
 
----
+| Data | Tables or storage |
+|---|---|
+| Accounts and recovery | `users`, `password_recovery` |
+| Catalog and customer preferences | `categories`, `products`, `wishlist`, `reviews` |
+| Orders and fulfilment | `orders`, `order_items`, `payments`, `order_tracking` |
+| Editorial and contact | `posts`, `messages`, `newsletter` |
+| Current bag | PHP session |
+| Photos and uploads | Local files, referenced by paths in MySQL |
 
-## Storefront screenshots
+The [ER diagram](er_diagram.md) explains how the 13 tables relate. Passwords are hashed, recovery codes are single-use and stored as hashes, and PDO prepared statements bind user input in database operations. Use dummy data for the simulated card option.
 
-![Home](assets/screenshots/home.jpg)
+## Screenshots
 
-![Shop](assets/screenshots/shop.png)
+These screenshots were taken from the running website with the supplied sample data.
 
-![Journal](assets/screenshots/journal.jpg)
+| Shop | Journal |
+|---|---|
+| ![Shop catalog with filters and perfume cards](assets/screenshots/shop.jpg) | ![Journal page with fragrance article cards](assets/screenshots/journal.jpg) |
 
----
+| About Us | Contact Us |
+|---|---|
+| ![About page with Group 6 members and campus credits](assets/screenshots/about.jpg) | ![Contact form and boutique details](assets/screenshots/contact.jpg) |
 
-## Folder structure
+| Shopping bag | Admin catalog |
+|---|---|
+| ![Shopping bag with a selected fragrance, quantity controls and totals](assets/screenshots/shopping-bag.jpg) | ![Admin catalog with search, inventory filters and stock controls](assets/screenshots/admin-products.jpg) |
+
+## Project layout
 
 ```text
 ict-ecommerce-group6/
-├── index.php, about.php, shop.php, product.php, journal.php, post.php
-├── contact.php, cart.php, checkout.php, order_confirmation.php
-├── orders.php, order_tracking.php, account.php, wishlist.php
-├── login.php, register.php, logout.php, api.php
-├── privacy.php, terms.php, 404.php
+├── .htaccess
+├── README.md
+├── PROJECT_GUIDE.md
+├── database.sql
+├── er_diagram.md
+├── index.php                      Home
+├── about.php                      Store and team
+├── contact.php                    Inquiry form and map
+├── shop.php                       Catalog, search and filters
+├── product.php                    Product details and reviews
+├── journal.php                    Journal listing
+├── post.php                       Article detail
+├── cart.php                       Full shopping bag
+├── checkout.php
+├── order_confirmation.php
+├── orders.php                     Customer order history
+├── order_tracking.php
+├── account.php
+├── wishlist.php
+├── login.php
+├── register.php
+├── logout.php
+├── forgot-password.php
+├── recovery-code.php
+├── privacy.php
+├── terms.php
+├── 404.php
+├── api.php                        JSON actions for browser requests
+├── admin/
+│   ├── auth_check.php
+│   ├── dashboard.php
+│   ├── products.php
+│   ├── orders.php
+│   ├── posts.php
+│   ├── messages.php
+│   └── users.php
 ├── includes/
 │   ├── db_connect.php
 │   ├── functions.php
 │   ├── header.php
-│   └── footer.php
-├── admin/
-├── css/style.css
-├── js/main.js, js/cart.js, js/validation.js
-├── assets/images/          (perfume photos used by the shop)
-├── assets/screenshots/     (README pictures)
-├── products/               (original photos you downloaded)
-├── report/report.md
-├── database.sql
-├── setup/reset_group6_store.sql
-├── er_diagram.md
-└── README.md
+│   ├── footer.php
+│   └── password_recovery.php
+├── css/
+│   └── style.css
+├── js/
+│   ├── main.js
+│   ├── cart.js
+│   └── validation.js
+├── assets/
+│   ├── images/                     Product, hero and Journal imagery
+│   └── screenshots/                Screenshots in this README
+├── products/                       Original catalog photos
+├── setup/
+│   ├── add-password-recovery.sql
+│   └── reset_group6_store.sql
+└── report.md
 ```
+
