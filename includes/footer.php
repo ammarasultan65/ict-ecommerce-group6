@@ -24,7 +24,7 @@
                         </svg>
                         <span class="footer-wordmark">PARFUMANTO</span>
                     </a>
-                    <p class="footer-contact-line">418 Rue Saint-Honor&eacute; Suite 4 &middot; concierge@parfumanto.com &middot; +1 (212) 555-0100</p>
+                    <p class="footer-contact-line">AU NCSA BSESS-F26 CS181 &middot; concierge@parfumanto.com &middot; +92 312 345 6789</p>
                 </div>
 
                 <!-- Center Footer Links -->
