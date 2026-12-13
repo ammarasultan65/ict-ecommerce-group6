@@ -27,7 +27,7 @@ require_once __DIR__ . '/includes/header.php';
             </p>
             <h2 style="font-size:1.6rem;margin-bottom:12px;">3. Contact</h2>
             <p style="color:var(--text-muted);">
-                For privacy inquiries, write to concierge@parfumanto.com.
+                For privacy inquiries, write to email@email.com.
             </p>
         </div>
     </div>
