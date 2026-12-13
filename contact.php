@@ -30,6 +30,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Please enter a valid email address.';
     }
+    if ($phone !== '' && !preg_match('/^\+?[0-9]{7,15}$/', $phone)) {
+        $errors[] = 'Phone number must contain only numbers (7–15 digits) and an optional leading + sign.';
+    }
     if ($subject === '') {
         $errors[] = 'Please provide a subject.';
     }
@@ -89,8 +92,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
 
                     <div class="form-group">
-                        <label for="contactPhone" class="form-label">PHONE NUMBER</label>
-                        <input type="text" id="contactPhone" name="phone" class="form-input" value="<?php echo e($phone); ?>" placeholder="+1 (212) 555-0100">
+                        <label for="contactPhone" class="form-label">PHONE / WHATSAPP NUMBER (numbers &amp; + only)</label>
+                        <input type="tel" id="contactPhone" name="phone" class="form-input" value="<?php echo e($phone); ?>" inputmode="tel" pattern="^\+?[0-9]{7,15}$" data-phone="true" data-label="Phone number" placeholder="+923001234567" maxlength="16">
                     </div>
 
                     <div class="form-group">
@@ -112,9 +115,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="luxury-card" style="margin-bottom:24px;">
                     <span class="eyebrow-label">FLAGSHIP SALON</span>
                     <h3 style="font-size:1.7rem;margin:8px 0 14px;">Parfumanto Atelier</h3>
-                    <p style="margin-bottom:10px;"><strong>Address:</strong> 418 Rue Saint-Honor&eacute; Suite 4, SoHo, New York, NY 10012</p>
-                    <p style="margin-bottom:10px;"><strong>Telephone:</strong> +1 (212) 555-0100</p>
-                    <p style="margin-bottom:16px;"><strong>Email:</strong> concierge@parfumanto.com</p>
+                    <p style="margin-bottom:10px;"><strong>Address:</strong> NCSA AU, E9, Islamabad, Pakistan</p>
+                    <p style="margin-bottom:10px;"><strong>Telephone:</strong> +92 000 000 0000</p>
+                    <p style="margin-bottom:16px;"><strong>Email:</strong> email@email.com</p>
 
                     <span class="eyebrow-label">OPENING HOURS</span>
                     <p style="margin-top:6px;color:var(--text-muted);font-size:0.92rem;">
@@ -127,8 +130,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <!-- Embedded Google Map -->
                 <div style="border:1px solid var(--border-light);background-color:var(--cream);">
                     <iframe
-                        title="Parfumanto Boutique Location"
-                        src="https://www.google.com/maps?q=SoHo,New+York,NY+10012&output=embed"
+                        title="Parfumanto Boutique Location — NCSA AU, E9, Islamabad, Pakistan"
+                        src="https://www.google.com/maps?q=National+Cyber+Security+Academy,Air+University,E-9,Islamabad,Pakistan&output=embed"
                         width="100%"
                         height="300"
                         style="border:0;display:block;"
