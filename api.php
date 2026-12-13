@@ -1,11 +1,16 @@
 <?php
 /**
- * Lightweight JSON API Endpoint (api.php)
- * Handles AJAX requests for:
- *  - Live search suggestions (?action=search&q=...)
- *  - Cart session synchronization (add, update, remove, get, clear)
- *  - Wishlist toggle (requires login)
- *  - Newsletter subscription (AJAX)
+ * Local PHP helper for the website (api.php)
+ *
+ * This file is NOT an internet API and it does not download products or images.
+ * Product names, prices, notes, and photos all live in MySQL (database.sql)
+ * and in the assets/images folder.
+ *
+ * The browser only talks to this file on the same site for:
+ *  - Search suggestions (reads the products table)
+ *  - Shopping cart (saves the bag in the PHP session)
+ *  - Wishlist heart (requires login)
+ *  - Newsletter form
  */
 
 require_once __DIR__ . '/includes/db_connect.php';
@@ -113,13 +118,7 @@ if ($action === 'cart_update') {
     $key = $_POST['key'] ?? '';
     $quantity = (int)($_POST['quantity'] ?? 1);
 
-    if (isset($_SESSION['cart'][$key])) {
-        if ($quantity <= 0) {
-            unset($_SESSION['cart'][$key]);
-        } else {
-            $_SESSION['cart'][$key]['quantity'] = $quantity;
-        }
-    }
+    update_bag_quantity($pdo, $key, $quantity);
 
     echo json_encode([
         'success' => true,
