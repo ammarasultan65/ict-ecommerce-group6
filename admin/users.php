@@ -22,7 +22,7 @@ require_once dirname(__DIR__) . '/includes/header.php';
     <div class="container">
         <?php render_admin_nav('users'); ?>
 
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
             <table class="luxury-table">
                 <thead>
                     <tr>
