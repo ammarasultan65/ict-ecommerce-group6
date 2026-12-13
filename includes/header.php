@@ -57,7 +57,7 @@ $wishlist_count = count(get_user_wishlist_ids($pdo));
                         </svg>
                     </button>
 
-                    <a href="<?php echo BASE_URL; ?>/wishlist.php" class="utility-btn" title="My Wishlist" aria-label="View wishlist">
+                    <a href="<?php echo BASE_URL; ?>/wishlist.php?v=wishlist" class="utility-btn" title="My Wishlist" aria-label="View wishlist">
                         <span>WISHLIST<?php echo is_logged_in() ? ' (<span id="headerWishlistCount">' . (int)$wishlist_count . '</span>)' : ''; ?></span>
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                             <path d="M12 20.5s-7.5-4.7-9.5-9.2C1 7.8 3.2 4.5 6.7 4.5c2 0 3.7 1.1 5.3 2.9 1.6-1.8 3.3-2.9 5.3-2.9 3.5 0 5.7 3.3 4.2 6.8-2 4.5-9.5 9.2-9.5 9.2z"/>
