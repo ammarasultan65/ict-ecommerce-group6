@@ -1,7 +1,8 @@
 /**
  * PARFUMANTO Shopping Bag & Slide-Out Cart Drawer (js/cart.js)
  * Manages Add to Cart, drawer open/close, quantity updates, item removal,
- * localStorage caching, and PHP session synchronization via api.php.
+ * and saving the bag through the local PHP file api.php
+ * (same website only — no internet product download).
  */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -38,10 +39,6 @@ document.addEventListener('DOMContentLoaded', function () {
      * Render cart items inside the slide-out drawer and update header counts.
      */
     function renderCart(items) {
-        try {
-            localStorage.setItem('parfumanto_cart', JSON.stringify(items || []));
-        } catch (e) {}
-
         var totalCount = 0;
         var subtotal   = 0;
 
