@@ -10,7 +10,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 // Base URL path for XAMPP deployment (matches http://localhost/ict-ecommerce-group12)
-define('BASE_URL', '/ict-ecommerce-group12');
+define('BASE_URL', '/' . rawurlencode(basename(dirname(__DIR__))));
 
 /**
  * Safely escape text for HTML output to prevent XSS attacks.
