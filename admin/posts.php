@@ -110,7 +110,7 @@ require_once dirname(__DIR__) . '/includes/header.php';
             </form>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
             <table class="luxury-table">
                 <thead>
                     <tr><th>ID</th><th>Title</th><th>Date</th><th>Actions</th></tr>
