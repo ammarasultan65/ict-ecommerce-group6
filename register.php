@@ -2,11 +2,12 @@
 /**
  * Customer Registration Page (register.php)
  * Creates a new customer account using password_hash() and prepared statements.
+ * Includes show/hide password eye toggle and numeric/+ phone validation.
  */
 
-$page_title = 'Create Account';
-$active_nav = '';
-require_once __DIR__ . '/includes/header.php';
+// Load database and helpers BEFORE outputting HTML so header() redirects work without warnings
+require_once __DIR__ . '/includes/db_connect.php';
+require_once __DIR__ . '/includes/functions.php';
 
 $redirect = trim($_GET['redirect'] ?? '');
 
@@ -36,8 +37,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Please enter a valid email address.';
     }
-    if (strlen($password) < 6) {
-        $errors[] = 'Password must be at least 6 characters.';
+    // Phone accepts only digits and an optional leading + (for WhatsApp / international numbers)
+    if ($phone !== '' && !preg_match('/^\+?[0-9]{7,15}$/', $phone)) {
+        $errors[] = 'Phone number must contain only numbers (7–15 digits) and an optional leading + sign.';
+    }
+    if (!valid_new_password($password)) {
+        $errors[] = 'Password must be between 6 and 72 bytes.';
     }
     if ($password !== $confirm) {
         $errors[] = 'Passwords do not match.';
@@ -60,6 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['user_name']  = $name;
             $_SESSION['user_email'] = $email;
             $_SESSION['user_role']  = 'customer';
+            $_SESSION['password_version'] = hash('sha256', $hashed);
 
             set_flash('success', 'Your Parfumanto account has been created. Welcome!');
             if ($redirect !== '' && strpos($redirect, 'http') !== 0) {
@@ -71,6 +77,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+$page_title = 'Create Account';
+$active_nav = '';
+require_once __DIR__ . '/includes/header.php';
 ?>
 
 <section class="page-banner">
@@ -110,23 +120,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
 
                 <div class="form-group">
-                    <label for="regPhone" class="form-label">PHONE NUMBER</label>
-                    <input type="text" id="regPhone" name="phone" class="form-input" value="<?php echo e($phone); ?>" placeholder="+1 (212) 555-0148">
+                    <label for="regPhone" class="form-label">PHONE / WHATSAPP NUMBER (numbers &amp; + only)</label>
+                    <input type="tel" id="regPhone" name="phone" class="form-input" value="<?php echo e($phone); ?>" inputmode="tel" pattern="^\+?[0-9]{7,15}$" data-phone="true" data-label="Phone number" placeholder="+923001234567" maxlength="16">
                 </div>
 
                 <div class="form-group">
                     <label for="regAddress" class="form-label">SHIPPING ADDRESS</label>
-                    <textarea id="regAddress" name="address" rows="2" class="form-textarea"><?php echo e($address); ?></textarea>
+                    <textarea id="regAddress" name="address" rows="2" class="form-textarea" placeholder="House / Street, Islamabad"><?php echo e($address); ?></textarea>
                 </div>
 
                 <div class="form-group">
                     <label for="regPassword" class="form-label">PASSWORD * (min. 6 characters)</label>
-                    <input type="password" id="regPassword" name="password" class="form-input" data-required="true" data-minlength="6" data-label="Password">
+                    <div class="password-field-wrap">
+                        <input type="password" id="regPassword" name="password" class="form-input" data-required="true" data-minlength="6" data-label="Password">
+                        <button type="button" class="password-toggle-btn" aria-label="Show password" aria-pressed="false">
+                            <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="display:none;">
+                                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.8 21.8 0 0 1 5.06-5.94"></path>
+                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-2.16 3.19"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="form-group">
                     <label for="regConfirm" class="form-label">CONFIRM PASSWORD *</label>
-                    <input type="password" id="regConfirm" name="confirm_password" class="form-input" data-required="true" data-label="Confirm password">
+                    <div class="password-field-wrap">
+                        <input type="password" id="regConfirm" name="confirm_password" class="form-input" data-required="true" data-label="Confirm password">
+                        <button type="button" class="password-toggle-btn" aria-label="Show confirm password" aria-pressed="false">
+                            <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="display:none;">
+                                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.8 21.8 0 0 1 5.06-5.94"></path>
+                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-2.16 3.19"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
 
                 <button type="submit" class="btn btn-burgundy btn-block">CREATE ACCOUNT &rarr;</button>
