@@ -2,22 +2,22 @@
 /**
  * About Us Page (about.php)
  * Presents Parfumanto's boutique story, mission & vision in the signature split-section style,
- * plus the 7-member Group 12 project team section.
+ * plus the ICT Group 6 team names.
  */
 
 $page_title = 'About Us';
 $active_nav = 'about';
 require_once __DIR__ . '/includes/header.php';
 
-// Static team array for all 7 Group 12 members (easy to update with real photos/names)
+// ICT Group 6 member names
 $team_members = [
-    ['initials' => 'EV', 'name' => 'Elena Vance',      'role' => 'Creative Director & Founder'],
-    ['initials' => 'LM', 'name' => 'Lucas Moreau',     'role' => 'Head of Olfactory Curation'],
-    ['initials' => 'SR', 'name' => 'Sofia Rossi',      'role' => 'Lead UI / Brand Designer'],
-    ['initials' => 'AK', 'name' => 'Amir Khan',        'role' => 'Full-Stack PHP Lead'],
-    ['initials' => 'CH', 'name' => 'Chloe Laurent',    'role' => 'Database Architect'],
-    ['initials' => 'ND', 'name' => 'Noah Sterling',    'role' => 'Client Concierge & QA'],
-    ['initials' => 'MZ', 'name' => 'Maya Lin',         'role' => 'Editorial & Journal Lead'],
+    'Zainab Abbas',
+    'Athar Imran',
+    'Shahzar Ali',
+    'Sanaullah Kakar',
+    'Ammara Basharat',
+    'Ammara Sultan',
+    'Pirah Qureshi',
 ];
 ?>
 
@@ -79,27 +79,24 @@ $team_members = [
     </div>
 </section>
 
-<!-- Team Section (All 7 Group 12 Members) -->
+<!-- ICT Group 6 members (names only) -->
 <section class="section-pad" style="background-color:var(--cream);border-top:1px solid var(--border-light);">
     <div class="container">
         <div class="section-heading-wrap" data-reveal>
             <span class="section-heading-line"></span>
-            <h2 class="section-heading">THE CURATORS (GROUP 12)</h2>
+            <h2 class="section-heading">GROUP 6</h2>
             <span class="section-heading-line"></span>
         </div>
 
-        <div class="team-grid">
-            <?php foreach ($team_members as $idx => $member): ?>
-                <article class="team-card" data-reveal data-delay="<?php echo $idx * 80; ?>">
-                    <div class="team-avatar" aria-hidden="true">
-                        <?php echo e($member['initials']); ?>
-                    </div>
-                    <h3 style="font-size:1.3rem;margin-bottom:4px;"><?php echo e($member['name']); ?></h3>
-                    <p style="font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);">
-                        <?php echo e($member['role']); ?>
-                    </p>
-                </article>
-            <?php endforeach; ?>
+        <div class="group-project">
+            <p>PARFUMANTO is a Group 6 project for <strong>ICT (CS181)</strong> at <strong>Air University</strong>.</p>
+            <p>BS Embedded Systems Security<br>National Cyber Security Academy</p>
+            <h3>Project members</h3>
+            <ul class="group-members">
+                <?php foreach ($team_members as $member): ?>
+                    <li><?php echo e($member); ?></li>
+                <?php endforeach; ?>
+            </ul>
         </div>
     </div>
 </section>
