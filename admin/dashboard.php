@@ -15,6 +15,13 @@ $total_messages    = (int)$pdo->query('SELECT COUNT(*) FROM messages')->fetchCol
 $total_posts       = (int)$pdo->query('SELECT COUNT(*) FROM posts')->fetchColumn();
 $total_subscribers = (int)$pdo->query('SELECT COUNT(*) FROM newsletter')->fetchColumn();
 
+$inventory_stmt = $pdo->prepare('SELECT
+    COALESCE(SUM(stock BETWEEN 1 AND ?), 0) AS low_count,
+    COALESCE(SUM(stock = 0), 0) AS out_count
+    FROM products');
+$inventory_stmt->execute([LOW_STOCK_LIMIT]);
+$inventory = $inventory_stmt->fetch();
+
 $recent_orders = $pdo->query('
     SELECT o.*, u.name AS customer_name
     FROM orders o
@@ -74,8 +81,14 @@ require_once dirname(__DIR__) . '/includes/header.php';
             </div>
         </div>
 
+        <h2>Inventory alerts</h2>
+        <div class="admin-catalog-shortcuts">
+            <a class="btn btn-outline" href="<?php echo BASE_URL; ?>/admin/products.php?inventory=low#catalog">Low stock (<?php echo (int)$inventory['low_count']; ?>)</a>
+            <a class="btn btn-outline" href="<?php echo BASE_URL; ?>/admin/products.php?inventory=out#catalog">Out of stock (<?php echo (int)$inventory['out_count']; ?>)</a>
+        </div>
+
         <h2 style="font-size:1.7rem;margin-bottom:16px;">Recent Orders</h2>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
             <table class="luxury-table">
                 <thead>
                     <tr>
