@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     revealObserver.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.03, rootMargin: '0px 0px 80px 0px' });
 
         revealEls.forEach(function (el) {
             revealObserver.observe(el);
@@ -250,6 +250,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
                 if (data.success) {
                     btn.classList.toggle('is-wishlisted', !!data.wishlisted);
+                    var wlCountEl = document.getElementById('headerWishlistCount');
+                    if (wlCountEl) {
+                        var currentWl = parseInt(wlCountEl.textContent || '0', 10) || 0;
+                        wlCountEl.textContent = Math.max(0, currentWl + (data.wishlisted ? 1 : -1));
+                    }
                     window.showToast(data.message);
                 }
             })
