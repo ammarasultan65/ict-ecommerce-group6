@@ -530,7 +530,7 @@
     <div class="grid-2-wide">
       <div class="shot-card">
         <img src="assets/home_ready.png" alt="PARFUMANTO Home Page Best Sellers with new matching Amber No. 6 image" style="height:405px;object-fit:cover;object-position:center 72%;">
-        <div class="shot-caption">Updated Best Sellers on Home: cohesive 4-bottle grid incl. new Amber No. 6 studio photo</div>
+        <div class="shot-caption">Home page Best Sellers — curated 4-bottle showcase loaded dynamically from MySQL</div>
       </div>
       <div class="stack">
         <div class="card">
@@ -855,29 +855,29 @@ if (empty($errors)) {
   <div class="slide-footer"><span>@sanaullah-kakar &middot; 2604276</span><span>Slide 10</span></div>
 </section>
 
-<!-- SLIDE 11: ZAINAB — INTERACTIVE STOREFRONT (UPDATED) -->
+<!-- SLIDE 11: ZAINAB — INTERACTIVE STOREFRONT -->
 <section class="slide">
   <div class="slide-topbar">
     <div class="topbar-left"><span class="member-badge">04</span><span class="member-label">Ms. Zainab Abbas &middot; JavaScript Developer</span></div>
     <div class="topbar-brand">PARFUMANTO</div>
   </div>
   <div class="slide-body">
-    <div class="eyebrow">Interactive Storefront &middot; No API</div>
+    <div class="eyebrow">Interactive Storefront</div>
     <h2 class="slide-title">Local Live Search, Slider &amp; Controls</h2>
     <div class="gold-rule"></div>
     <div class="grid-2-wide">
       <div class="shot-card">
-        <img src="assets/shop.png" alt="PARFUMANTO Shop page with filters and clean white-background product photos" style="height:400px;object-fit:cover;object-position:top;">
-        <div class="shot-caption">shop.php — Sidebar filters, local live search, wishlist hearts &amp; PHP Add-to-Cart forms</div>
+        <img src="assets/shop.png" alt="PARFUMANTO Shop page with filters and white-background product photos" style="height:400px;object-fit:cover;object-position:top;">
+        <div class="shot-caption">shop.php — Sidebar filters, live search, wishlist hearts &amp; Add-to-Cart forms</div>
       </div>
       <div class="stack">
         <div class="card">
-          <h3>Local Search Overlay (<code>js/main.js</code>)</h3>
-          <p><code>includes/header.php</code> embeds the catalog into <code>window.PARFUMANTO_PRODUCTS</code>. As you type 2+ letters, a plain <code>for</code> loop filters up to 6 matches — <strong>zero API or <code>fetch()</code> calls</strong>.</p>
+          <h3>Live Search Overlay (<code>js/main.js</code>)</h3>
+          <p><code>includes/header.php</code> embeds the product catalog into <code>window.PARFUMANTO_PRODUCTS</code>. As you type 2+ characters, a simple <code>for</code> loop filters by name, brand, notes, or family and displays up to 6 instant matches.</p>
         </div>
         <div class="card cream">
           <h3 class="sans-title">Hero Slider &amp; Page Controls</h3>
-          <p>Uses <code>setInterval(..., 5500)</code> for the hero slider, switches bottle-size prices (30/50/100 ML), toggles accordions &amp; gallery thumbnails, and shows <code>[data-reveal]</code> sections cleanly on load.</p>
+          <p>Uses <code>setInterval(..., 5500)</code> for the hero slider, switches bottle-size prices (30/50/100 ML), toggles notes accordions &amp; gallery thumbnails, and manages the mobile navigation drawer.</p>
         </div>
       </div>
     </div>
@@ -885,7 +885,7 @@ if (empty($errors)) {
   <div class="slide-footer"><span>@zainababbas540 &middot; 2604273</span><span>Slide 11</span></div>
 </section>
 
-<!-- SLIDE 12: ZAINAB — SIMPLE JS + PHP FORMS ARCHITECTURE (UPDATED) -->
+<!-- SLIDE 12: ZAINAB — JS & PHP FORMS ARCHITECTURE -->
 <section class="slide">
   <div class="slide-topbar">
     <div class="topbar-left"><span class="member-badge">04</span><span class="member-label">Ms. Zainab Abbas &middot; JavaScript Developer</span></div>
@@ -922,7 +922,7 @@ if (empty($errors)) {
   <div class="slide-footer"><span>@zainababbas540 &middot; 2604273</span><span>Slide 12</span></div>
 </section>
 
-<!-- SLIDE 13: ZAINAB — CODE PROOF (UPDATED TO NO-API CODE) -->
+<!-- SLIDE 13: ZAINAB — CODE PROOF -->
 <section class="slide">
   <div class="slide-topbar">
     <div class="topbar-left"><span class="member-badge">04</span><span class="member-label">Ms. Zainab Abbas &middot; JavaScript Developer</span></div>
@@ -934,8 +934,8 @@ if (empty($errors)) {
     <div class="gold-rule"></div>
     <div class="grid-2-code">
       <div class="code-panel">
-        <div class="code-header"><span>js/main.js &amp; js/cart.js</span><span>No API &middot; Plain JS</span></div>
-<pre><span class="cm">// js/main.js — Local product search (no api.php)</span>
+        <div class="code-header"><span>js/main.js &amp; js/cart.js</span><span>Plain JavaScript</span></div>
+<pre><span class="cm">// js/main.js — Instant catalog search filter</span>
 var allProducts = window.PARFUMANTO_PRODUCTS || [];
 var matches = [];
 for (var p = 0; p &lt; allProducts.length; p++) {
@@ -948,17 +948,17 @@ for (var p = 0; p &lt; allProducts.length; p++) {
     }
 }
 
-<span class="cm">// js/cart.js — Auto-open drawer after cart.php POST</span>
+<span class="cm">// js/cart.js — Open drawer after cart.php redirect</span>
 if (window.location.search.indexOf('cart_open=1') !== -1) {
     openCartDrawer();
 }</pre>
       </div>
       <div class="card">
-        <h3>Why Remove <code>api.php</code>?</h3>
+        <h3>How This Approach Works</h3>
         <ul>
-          <li><strong>Easier to Understand:</strong> Simple <code>for</code> loops and standard HTML <code>&lt;form&gt;</code> submissions replace async <code>fetch()</code> &amp; JSON plumbing.</li>
-          <li><strong>Fewer Moving Parts:</strong> One less endpoint to maintain; Wishlist, Cart, and Newsletter submit directly to PHP.</li>
-          <li><strong>Server-Verified:</strong> Price, stock, and user login are always checked on the server in <code>cart.php</code> and <code>wishlist.php</code>.</li>
+          <li><strong>Readable JavaScript:</strong> Simple <code>for</code> loops and event listeners power search, sliders, size pickers, and drawers cleanly.</li>
+          <li><strong>Direct PHP Forms:</strong> Shopping Bag, Wishlist, and Newsletter submit standard HTML <code>&lt;form&gt;</code> POST requests straight to <code>cart.php</code>, <code>wishlist.php</code>, and <code>index.php</code>.</li>
+          <li><strong>Server-Verified:</strong> Price, stock, and sign-in status are always checked in PHP before changing <code>$_SESSION</code> or MySQL.</li>
         </ul>
       </div>
     </div>
@@ -1082,7 +1082,7 @@ if ($user &amp;&amp; password_verify($password, $user['password'])) {
   <div class="slide-footer"><span>@shahzarali76221 &middot; 2605254</span><span>Slide 16</span></div>
 </section>
 
-<!-- SLIDE 17: ATHAR — DATABASE SCHEMA (FIXED 13 TABLES) -->
+<!-- SLIDE 17: ATHAR — DATABASE SCHEMA -->
 <section class="slide">
   <div class="slide-topbar">
     <div class="topbar-left"><span class="member-badge">06</span><span class="member-label">Athar Imran &middot; Database Administrator</span></div>
@@ -1116,7 +1116,7 @@ if ($user &amp;&amp; password_verify($password, $user['password'])) {
       </div>
       <div class="card cream">
         <h3 class="sans-title">Sample Data</h3>
-        <p>12 luxury perfumes (incl. updated Amber No. 6 image), 3 categories, 6 journal posts &amp; 3 sample accounts.</p>
+        <p>12 luxury perfumes, 3 categories, 6 journal posts &amp; 3 sample user accounts.</p>
       </div>
     </div>
   </div>
@@ -1208,7 +1208,7 @@ if ($user &amp;&amp; password_verify($password, $user['password'])) {
     <div class="grid-2-wide">
       <div class="shot-card">
         <img src="assets/journal.png" alt="PARFUMANTO Journal showing 6 clean fragrance essays" style="height:400px;object-fit:cover;object-position:top;">
-        <div class="shot-caption">journal.php — 6 fragrance essays loaded cleanly from MySQL (UTF-8 fixed)</div>
+        <div class="shot-caption">journal.php — 6 fragrance essays loaded dynamically from MySQL</div>
       </div>
       <div class="stack">
         <div class="card">
@@ -1216,8 +1216,8 @@ if ($user &amp;&amp; password_verify($password, $user['password'])) {
           <p><code>journal.php</code> fetches all rows from the <code>posts</code> table and loops to render cards; clicking any card opens <code>post.php?id=...</code>.</p>
         </div>
         <div class="card cream">
-          <h3 class="sans-title">Content &amp; Visual QA</h3>
-          <p>Curated 6 editorial essays, 12 perfume descriptions with Top/Heart/Base notes, and replaced the mismatched product #2 photo with a matching studio packshot.</p>
+          <h3 class="sans-title">Content &amp; Assets</h3>
+          <p>Curated 6 editorial essays, 12 perfume descriptions with Top/Heart/Base notes, and cohesive 1:1 white-background studio bottle photography.</p>
         </div>
       </div>
     </div>
@@ -1225,7 +1225,7 @@ if ($user &amp;&amp; password_verify($password, $user['password'])) {
   <div class="slide-footer"><span>@qureshipirah61-rgb &middot; 2604307</span><span>Slide 20</span></div>
 </section>
 
-<!-- SLIDE 21: TESTING & VERIFICATION (UPDATED) -->
+<!-- SLIDE 21: TESTING & VERIFICATION -->
 <section class="slide">
   <div class="slide-topbar">
     <div class="topbar-left"><span class="member-badge">07</span><span class="member-label">Ms. Pirah Qureshi &middot; Content &amp; QA Lead</span></div>
@@ -1239,8 +1239,8 @@ if ($user &amp;&amp; password_verify($password, $user['password'])) {
       <thead><tr><th>Test Case</th><th>Input / Action</th><th>Expected &amp; Observed Result</th><th>Status</th></tr></thead>
       <tbody>
         <tr><td><strong>PHP &amp; JS Syntax</strong></td><td><code>php -l</code> (34 files) &amp; <code>node --check</code> (3 files)</td><td>0 syntax errors across entire codebase</td><td><span class="pass-pill">&#10003; PASS</span></td></tr>
-        <tr><td><strong>Database &amp; Assets</strong></td><td>Check <code>group6_store</code> &amp; 12 product image URLs</td><td>13 tables verified; all 12 images HTTP 200 (new Amber No. 6)</td><td><span class="pass-pill">&#10003; PASS</span></td></tr>
-        <tr><td><strong>No-API Removal</strong></td><td>Request <code>/api.php</code> &amp; inspect HTML/JS</td><td><code>api.php</code> returns 404; zero <code>fetch()</code> calls remain</td><td><span class="pass-pill">&#10003; PASS</span></td></tr>
+        <tr><td><strong>Database &amp; Assets</strong></td><td>Verify <code>group6_store</code> schema &amp; product images</td><td>13 tables verified; all 12 bottle images return HTTP 200</td><td><span class="pass-pill">&#10003; PASS</span></td></tr>
+        <tr><td><strong>Shop Filter &amp; Search</strong></td><td>Filter Women + search &ldquo;Rose&rdquo; &amp; live overlay</td><td>Matching fragrances rendered dynamically from DB &amp; overlay</td><td><span class="pass-pill">&#10003; PASS</span></td></tr>
         <tr><td><strong>Shopping Bag Forms</strong></td><td>Add (qty 2), update (qty 1), remove via <code>cart.php</code></td><td>Redirects with <code>?cart_open=1</code>; count updates 0 &rarr; 2 &rarr; 1 &rarr; 0</td><td><span class="pass-pill">&#10003; PASS</span></td></tr>
         <tr><td><strong>Wishlist &amp; Auth Guard</strong></td><td>Guest hit <code>wishlist.php</code>; customer toggle product #4</td><td>Guest redirected (302) to login; signed-in add &amp; remove succeed</td><td><span class="pass-pill">&#10003; PASS</span></td></tr>
         <tr><td><strong>Newsletter &amp; Admin</strong></td><td>Subscribe + duplicate email; load 6 admin pages</td><td>Saved &amp; duplicate handled; all 6 admin pages HTTP 200 clean</td><td><span class="pass-pill">&#10003; PASS</span></td></tr>
@@ -1295,7 +1295,7 @@ endforeach;</pre>
       <div class="gold-rule" style="margin:18px 0 26px;"></div>
       <ul style="list-style:none;display:flex;flex-direction:column;gap:14px;font-size:15.5px;color:rgba(247,241,232,0.88);">
         <li>&mdash;&nbsp;&nbsp;Cohesive luxury storefront with matching studio bottle photography</li>
-        <li>&mdash;&nbsp;&nbsp;Simple, readable JavaScript + standard PHP forms (zero API required)</li>
+        <li>&mdash;&nbsp;&nbsp;Readable JavaScript interactions paired with standard PHP form handling</li>
         <li>&mdash;&nbsp;&nbsp;Secure PHP sessions, PDO prepared statements &amp; 13-table MySQL DB</li>
         <li>&mdash;&nbsp;&nbsp;All 34 PHP files, 3 JS files &amp; key user flows verified on XAMPP</li>
       </ul>
