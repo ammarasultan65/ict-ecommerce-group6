@@ -1,6 +1,5 @@
 /* ==========================================================================
    PARFUMANTO — Shared Luxury Editorial Stylesheet
-   Mobile-first CSS with CSS Variables, subtle transitions, and print/motion safety.
    ========================================================================== */
 
 :root {
@@ -407,6 +406,15 @@ h1, h2, h3, h4, .serif {
     z-index: 950;
 }
 
+.nav-dropdown::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -14px;
+    height: 14px;
+}
+
 .has-dropdown:hover .nav-dropdown,
 .has-dropdown:focus-within .nav-dropdown {
     opacity: 1;
@@ -503,6 +511,10 @@ h1, h2, h3, h4, .serif {
     box-shadow: var(--shadow-soft);
     z-index: 1100;
     padding: 28px 0 34px;
+    max-height: 100vh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-16px);
@@ -540,7 +552,7 @@ h1, h2, h3, h4, .serif {
 
 .search-suggestions {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
     gap: 14px;
     margin-top: 20px;
 }
@@ -610,13 +622,16 @@ h1, h2, h3, h4, .serif {
     display: flex;
     flex-direction: column;
     transform: translateX(100%);
-    transition: transform 0.4s var(--ease-luxury);
+    visibility: hidden;
+    transition: transform 0.4s var(--ease-luxury), visibility 0s linear 0.4s;
     box-shadow: -8px 0 30px rgba(42, 14, 19, 0.16);
 }
 
 .mobile-drawer.is-open,
 .cart-drawer.is-open {
     transform: translateX(0);
+    visibility: visible;
+    transition-delay: 0s;
 }
 
 .mobile-drawer-head,
@@ -2609,3 +2624,4 @@ h1, h2, h3, h4, .serif {
         flex-direction: column;
     }
 }
+
