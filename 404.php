@@ -4,6 +4,9 @@
  */
 
 http_response_code(404);
+header('Cache-Control: no-store');
+header('X-Robots-Tag: noindex');
+
 $page_title = 'Page Not Found';
 require_once __DIR__ . '/includes/header.php';
 ?>
