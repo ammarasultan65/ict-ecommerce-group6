@@ -42,21 +42,21 @@
 
                 <!-- Right Social Icons (Instagram, Pinterest, Telegram) -->
                 <div class="footer-socials" aria-label="Social Media">
-                    <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
                             <rect x="3" y="3" width="18" height="18" rx="5"></rect>
                             <circle cx="12" cy="12" r="4"></circle>
                             <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle>
                         </svg>
                     </a>
-                    <a href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <a href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest (opens in a new tab)">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
                             <circle cx="12" cy="12" r="9"></circle>
                             <path d="M9.5 19l1.8-6.5c-.4-.7-.5-1.6-.2-2.4.5-1.3 1.8-2.1 3.1-1.9 1.6.2 2.4 1.6 2 3.3-.4 1.6-1.5 2.7-2.8 2.7-.7 0-1.3-.4-1.5-1"></path>
                         </svg>
                     </a>
-                    <a href="https://t.me" target="_blank" rel="noopener" aria-label="Telegram">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <a href="https://t.me" target="_blank" rel="noopener" aria-label="Telegram (opens in a new tab)">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
                             <path d="M21 4L3 11.2l6.3 2.3L18 7.5l-6.5 7.4v4.6l3.2-3.1 4.1 2.9L21 4z"></path>
                         </svg>
                     </a>
