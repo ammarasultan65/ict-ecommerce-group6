@@ -1,17 +1,18 @@
-# PARFUMANTO — Entity-Relationship Diagram (`group12_Perfumestore`)
+# PARFUMANTO — Entity-Relationship Diagram (`group6_store`)
 
 ```mermaid
 erDiagram
     users ||--o{ orders : places
+    users ||--o| password_recovery : has_recovery_code
     users ||--o{ wishlist : saves
     users ||--o{ reviews : writes
     categories ||--o{ products : contains
     products ||--o{ order_items : included_in
     products ||--o{ wishlist : wishlisted_in
     products ||--o{ reviews : receives
-    orders ||--|{ order_items : contains
-    orders ||--|{ order_tracking : tracks
-    orders ||--|| payments : settled_by
+    orders ||--o{ order_items : contains
+    orders ||--o{ order_tracking : tracks
+    orders ||--o{ payments : has_payment
 
     users {
         int user_id PK
@@ -21,6 +22,11 @@ erDiagram
         varchar phone
         text address
         enum role
+        datetime created_at
+    }
+    password_recovery {
+        int user_id PK, FK
+        char code_hash
         datetime created_at
     }
     categories {
@@ -108,3 +114,5 @@ erDiagram
         datetime subscribed_at
     }
 ```
+
+The SQL makes the pair `(user_id, product_id)` unique in `wishlist`. Successful checkout creates at least one order item, one initial tracking event and one payment record.

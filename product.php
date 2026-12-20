@@ -2,13 +2,14 @@
 /**
  * Product Details Page (product.php?id=...)
  * Displays full fragrance details, gallery thumbnails with crossfade,
- * size selector (30ml, 50ml, 100ml), expandable notes accordion,
- * add to cart, wishlist toggle, customer reviews submission, and related products.
+ * size selector (30ml, 50ml, 100ml), key ingredients & olfactory pyramid,
+ * expandable notes & ingredients accordion, add to cart, wishlist toggle,
+ * customer reviews submission, and related products.
  */
 
-$page_title = 'Fragrance Details';
-$active_nav = 'shop';
-require_once __DIR__ . '/includes/header.php';
+// Load database and helpers BEFORE outputting HTML so header() redirects work without warnings
+require_once __DIR__ . '/includes/db_connect.php';
+require_once __DIR__ . '/includes/functions.php';
 
 $product_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
@@ -22,18 +23,8 @@ $stmt = $pdo->prepare('
 $stmt->execute([$product_id]);
 $product = $stmt->fetch();
 
-if (!$product) {
-    echo '<section class="section-pad"><div class="container" style="text-align:center;">';
-    echo '<h1 style="font-size:2.2rem;margin-bottom:12px;">Fragrance Not Found</h1>';
-    echo '<p style="color:var(--text-muted);margin-bottom:24px;">The perfume you requested could not be found in our archive.</p>';
-    echo '<a href="' . BASE_URL . '/shop.php" class="btn btn-outline">RETURN TO SHOP</a>';
-    echo '</div></section>';
-    require_once __DIR__ . '/includes/footer.php';
-    exit;
-}
-
-// Handle new review submission (POST)
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_review'])) {
+// Handle new review submission (POST) BEFORE header.php prints HTML
+if ($product && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_review'])) {
     if (!is_logged_in()) {
         set_flash('error', 'Please sign in to submit a fragrance review.');
         header('Location: ' . BASE_URL . '/login.php?redirect=' . urlencode('product.php?id=' . $product_id));
@@ -52,6 +43,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_review'])) {
         header('Location: ' . BASE_URL . '/product.php?id=' . $product_id . '#reviews');
         exit;
     }
+}
+
+$page_title = $product ? $product['name'] : 'Fragrance Details';
+$active_nav = 'shop';
+require_once __DIR__ . '/includes/header.php';
+
+if (!$product) {
+    echo '<section class="section-pad"><div class="container" style="text-align:center;">';
+    echo '<h1 style="font-size:2.2rem;margin-bottom:12px;">Fragrance Not Found</h1>';
+    echo '<p style="color:var(--text-muted);margin-bottom:24px;">The perfume you requested could not be found in our archive.</p>';
+    echo '<a href="' . BASE_URL . '/shop.php" class="btn btn-outline">RETURN TO SHOP</a>';
+    echo '</div></section>';
+    require_once __DIR__ . '/includes/footer.php';
+    exit;
 }
 
 $rating_info  = get_product_rating($pdo, $product_id);
@@ -86,6 +91,19 @@ $related_products = $rel_stmt->fetchAll();
 $price_30  = calculate_size_price($product['price'], '30ml');
 $price_50  = calculate_size_price($product['price'], '50ml');
 $price_100 = calculate_size_price($product['price'], '100ml');
+
+// Extract individual key ingredient notes from the product's notes string
+$note_parts = array_filter(array_map('trim', explode('|', $product['notes'])));
+$key_ingredients = [];
+foreach ($note_parts as $part) {
+    $clean = preg_replace('/^(Top|Heart|Base)\s*:\s*/i', '', $part);
+    foreach (explode(',', $clean) as $ing) {
+        $ing = trim($ing);
+        if ($ing !== '' && !in_array($ing, $key_ingredients, true)) {
+            $key_ingredients[] = $ing;
+        }
+    }
+}
 
 $main_image_url = asset_url($product['image']);
 $gallery_images = [
@@ -122,7 +140,7 @@ $gallery_images = [
                 </div>
             </div>
 
-            <!-- Right: Details, Size Selector, Add to Cart & Notes -->
+            <!-- Right: Details, Key Ingredients, Size Selector, Add to Cart & Notes -->
             <div data-reveal>
                 <span class="eyebrow-label"><?php echo e($product['brand']); ?> &middot; <?php echo e($product['category_name']); ?></span>
                 <h1 style="font-size:2.6rem;margin:8px 0 10px;"><?php echo e($product['name']); ?></h1>
@@ -136,7 +154,19 @@ $gallery_images = [
                     <?php echo format_price($price_50); ?>
                 </div>
 
-                <p style="color:var(--text-muted);margin-bottom:22px;"><?php echo e($product['description']); ?></p>
+                <p style="color:var(--text-muted);margin-bottom:20px;"><?php echo e($product['description']); ?></p>
+
+                <!-- Key Ingredients Preview (helps shoppers choose their scent) -->
+                <?php if (!empty($key_ingredients)): ?>
+                    <div class="key-ingredients-box">
+                        <span class="form-label" style="margin-bottom:8px;">KEY FRAGRANCE INGREDIENTS</span>
+                        <div class="ingredient-pills">
+                            <?php foreach ($key_ingredients as $ing): ?>
+                                <span class="ingredient-pill"><?php echo e($ing); ?></span>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                <?php endif; ?>
 
                 <!-- Size Options -->
                 <div>
@@ -156,7 +186,7 @@ $gallery_images = [
                         <button type="button"
                                 id="detailAddToCartBtn"
                                 class="btn btn-burgundy add-to-cart-btn"
-                                style="flex:1;min-width:190px;"
+                                style="flex:1 1 175px;min-width:0;"
                                 data-product-id="<?php echo $product_id; ?>"
                                 data-size="50ml">
                             ADD TO CART
@@ -181,7 +211,7 @@ $gallery_images = [
                     Availability: <strong><?php echo (int)$product['stock'] > 0 ? (int)$product['stock'] . ' in boutique' : 'Sold out'; ?></strong>
                 </p>
 
-                <!-- Expandable Fragrance Notes & Details Accordion -->
+                <!-- Expandable Fragrance Notes, Ingredients & Details Accordion -->
                 <div class="accordion">
                     <div class="accordion-item is-open">
                         <button type="button" class="accordion-trigger">
@@ -189,12 +219,26 @@ $gallery_images = [
                             <span class="acc-symbol">&minus;</span>
                         </button>
                         <div class="accordion-panel">
-                            <?php
-                                $note_parts = explode('|', $product['notes']);
-                                foreach ($note_parts as $part):
-                            ?>
-                                <p style="margin-bottom:6px;font-size:0.9rem;"><?php echo e(trim($part)); ?></p>
+                            <?php foreach ($note_parts as $part): ?>
+                                <p style="margin-bottom:6px;font-size:0.9rem;"><?php echo e($part); ?></p>
                             <?php endforeach; ?>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button type="button" class="accordion-trigger">
+                            <span>INGREDIENTS &amp; FORMULATION</span>
+                            <span class="acc-symbol">+</span>
+                        </button>
+                        <div class="accordion-panel">
+                            <p style="font-size:0.9rem;color:var(--text-dark);margin-bottom:8px;">
+                                <strong>Key Botanical &amp; Aromatic Extracts:</strong> <?php echo e(implode(', ', $key_ingredients)); ?>.
+                            </p>
+                            <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.65;">
+                                <strong>Full Ingredient List:</strong> Alcohol Denat. (Organic Grain Alcohol), Parfum (Fragrance), Aqua (Purified Water),
+                                Limonene, Linalool, Citronellol, Geraniol, Coumarin, Benzyl Salicylate, Citral, Farnesol.
+                                Formulated without parabens, phthalates, or synthetic dyes.
+                            </p>
                         </div>
                     </div>
 
@@ -288,10 +332,10 @@ $gallery_images = [
             <div class="products-grid">
                 <?php foreach ($related_products as $idx => $rel): ?>
                     <?php $rid = (int)$rel['product_id']; ?>
-                    <article class="product-card" data-reveal data-delay="<?php echo $idx * 100; ?>">
+                    <article class="product-card" data-reveal data-delay="<?php echo $idx * 80; ?>">
                         <div class="product-card-media">
                             <a href="<?php echo BASE_URL; ?>/product.php?id=<?php echo $rid; ?>">
-                                <img src="<?php echo e(asset_url($rel['image'])); ?>" alt="<?php echo e($rel['name']); ?>">
+                                <img src="<?php echo e(asset_url($rel['image'])); ?>" alt="<?php echo e($rel['name']); ?>" loading="lazy" decoding="async">
                             </a>
                         </div>
                         <div class="product-card-body">

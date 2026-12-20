@@ -9,6 +9,8 @@ require_once dirname(__DIR__) . '/includes/functions.php';
 
 require_admin();
 
+const LOW_STOCK_LIMIT = 5;
+
 /**
  * Render the shared Admin navigation bar so all admin pages match seamlessly.
  */
@@ -22,10 +24,11 @@ function render_admin_nav($current_tab = 'dashboard') {
         'users'     => ['label' => 'Users',             'file' => 'users.php'],
     ];
 
-    echo '<div class="admin-nav">';
+    echo '<nav class="admin-nav" aria-label="Admin navigation">';
     foreach ($tabs as $key => $tab) {
         $cls = ($current_tab === $key) ? 'btn btn-burgundy btn-sm' : 'btn btn-outline btn-sm';
-        echo '<a href="' . BASE_URL . '/admin/' . $tab['file'] . '" class="' . $cls . '">' . e($tab['label']) . '</a>';
+        $current = $current_tab === $key ? ' aria-current="page"' : '';
+        echo '<a href="' . BASE_URL . '/admin/' . $tab['file'] . '" class="' . $cls . '"' . $current . '>' . e($tab['label']) . '</a>';
     }
-    echo '</div>';
+    echo '</nav>';
 }

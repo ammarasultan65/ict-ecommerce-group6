@@ -7,35 +7,60 @@
 
 require_once __DIR__ . '/auth_check.php';
 
-$steps = get_order_steps();
+$steps = array_merge(get_order_steps(), ['Cancelled']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $order_id = (int)($_POST['order_id'] ?? 0);
 
-    // Update order tracking status
-    if (isset($_POST['update_status'])) {
-        $new_status = $_POST['status'] ?? '';
-        if (in_array($new_status, $steps, true)) {
-            $upd = $pdo->prepare('UPDATE orders SET status = ? WHERE order_id = ?');
-            $upd->execute([$new_status, $order_id]);
-
-            $trk = $pdo->prepare('INSERT INTO order_tracking (order_id, status) VALUES (?, ?)');
-            $trk->execute([$order_id, $new_status]);
-
-            set_flash('success', 'Order #' . $order_id . ' updated to "' . $new_status . '".');
+    $new_status = $_POST['status'] ?? '';
+    $receipt_action = $_POST['verify_payment'] ?? '';
+    if (isset($_POST['update_status']) && $new_status === 'Cancelled') {
+        if (cancel_order($pdo, $order_id)) {
+            set_flash('success', 'Order cancelled and stock restored.');
+        } else {
+            set_flash('error', 'Only an unshipped order can be cancelled.');
         }
-    }
-
-    // Verify or reject bank transfer payment receipt
-    if (isset($_POST['verify_payment'])) {
-        $decision = $_POST['verify_payment'] === 'approve' ? 'Paid' : 'Rejected';
-        $p_upd = $pdo->prepare('UPDATE payments SET status = ? WHERE order_id = ?');
-        $p_upd->execute([$decision, $order_id]);
-
-        $o_upd = $pdo->prepare('UPDATE orders SET payment_status = ? WHERE order_id = ?');
-        $o_upd->execute([$decision, $order_id]);
-
-        set_flash('success', 'Payment for Order #' . $order_id . ' marked as "' . $decision . '".');
+    } else {
+        try {
+            $pdo->beginTransaction();
+            if (isset($_POST['update_status']) && in_array($new_status, get_order_steps(), true)) {
+                $update = $pdo->prepare('UPDATE orders SET status = ? WHERE order_id = ? AND status NOT IN (?, ?)');
+                $update->execute([$new_status, $order_id, 'Cancelled', $new_status]);
+                if ($update->rowCount() !== 1) {
+                    throw new DomainException('Order status was not changed.');
+                }
+                $tracking = $pdo->prepare('INSERT INTO order_tracking (order_id, status) VALUES (?, ?)');
+                $tracking->execute([$order_id, $new_status]);
+                $message = 'Order #' . $order_id . ' updated to ' . $new_status . '.';
+            } elseif (in_array($receipt_action, ['approve', 'reject'], true)) {
+                $decision = $receipt_action === 'approve' ? 'Paid' : 'Rejected';
+                $update = $pdo->prepare('UPDATE orders SET payment_status = ? WHERE order_id = ? AND status <> ? AND payment_status = ?');
+                $update->execute([$decision, $order_id, 'Cancelled', 'Pending Verification']);
+                if ($update->rowCount() !== 1) {
+                    throw new DomainException('This receipt is no longer awaiting verification.');
+                }
+                $payment = $pdo->prepare('UPDATE payments SET status = ? WHERE order_id = ? AND status = ?');
+                $payment->execute([$decision, $order_id, 'Pending Verification']);
+                if ($payment->rowCount() < 1) {
+                    throw new DomainException('No pending payment record was found.');
+                }
+                $message = 'Payment for Order #' . $order_id . ' marked as ' . $decision . '.';
+            } else {
+                throw new DomainException('Choose a valid order action.');
+            }
+            $pdo->commit();
+            set_flash('success', $message);
+        } catch (Exception $exception) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            if ($exception instanceof DomainException) {
+                set_flash('error', $exception->getMessage());
+            } else {
+                error_log('PARFUMANTO order update: ' . $exception->getMessage());
+                set_flash('error', 'The order could not be updated.');
+            }
+        }
     }
 
     header('Location: ' . BASE_URL . '/admin/orders.php');
@@ -66,7 +91,7 @@ require_once dirname(__DIR__) . '/includes/header.php';
     <div class="container">
         <?php render_admin_nav('orders'); ?>
 
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
             <table class="luxury-table">
                 <thead>
                     <tr>

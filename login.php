@@ -4,9 +4,9 @@
  * Authenticates users with password_verify() and supports redirect back to checkout.
  */
 
-$page_title = 'Sign In';
-$active_nav = '';
-require_once __DIR__ . '/includes/header.php';
+// Load database and helpers BEFORE outputting HTML so header() redirects work without warnings
+require_once __DIR__ . '/includes/db_connect.php';
+require_once __DIR__ . '/includes/functions.php';
 
 $redirect = trim($_GET['redirect'] ?? '');
 
@@ -38,6 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['user_name']  = $user['name'];
             $_SESSION['user_email'] = $user['email'];
             $_SESSION['user_role']  = $user['role'];
+            $_SESSION['password_version'] = hash('sha256', $user['password']);
 
             set_flash('success', 'Welcome back, ' . $user['name'] . '.');
 
@@ -54,6 +55,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+$page_title = 'Sign In';
+$active_nav = '';
+require_once __DIR__ . '/includes/header.php';
 ?>
 
 <section class="page-banner">
@@ -87,9 +92,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <div class="form-group">
                     <label for="loginPassword" class="form-label">PASSWORD</label>
-                    <input type="password" id="loginPassword" name="password" class="form-input" data-required="true" data-label="Password">
+                    <div class="password-field-wrap">
+                        <input type="password" id="loginPassword" name="password" class="form-input" data-required="true" data-label="Password">
+                        <button type="button" class="password-toggle-btn" aria-label="Show password" aria-pressed="false">
+                            <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="display:none;">
+                                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.8 21.8 0 0 1 5.06-5.94"></path>
+                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-2.16 3.19"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
 
+                <p style="margin:0 0 14px;"><a href="<?php echo BASE_URL; ?>/forgot-password.php">Forgot password?</a></p>
                 <button type="submit" class="btn btn-burgundy btn-block">SIGN IN &rarr;</button>
             </form>
 

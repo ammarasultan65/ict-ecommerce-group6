@@ -67,7 +67,7 @@ require_once dirname(__DIR__) . '/includes/header.php';
         </div>
 
         <h2 style="font-size:1.7rem;margin-bottom:16px;">Newsletter Subscribers (<?php echo count($subscribers); ?>)</h2>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
             <table class="luxury-table">
                 <thead>
                     <tr><th>ID</th><th>Email Address</th><th>Subscribed On</th></tr>

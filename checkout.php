@@ -68,16 +68,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (strlen($address) < 8) {
         $errors[] = 'Please enter a complete delivery address.';
     }
-    if ($phone === '') {
-        $errors[] = 'Please provide a contact phone number for delivery.';
+    if (!preg_match('/^\+?[0-9]{7,15}$/', $phone)) {
+        $errors[] = 'Please enter a valid contact phone number (7–15 digits, optional leading +).';
     }
 
-    // Verify stock for every item
+    // Bottle sizes share one stock count for each product.
+    if (count($verified_items) !== count($cart_items)) {
+        $errors[] = 'A fragrance is no longer available. Remove it from your bag and try again.';
+    }
+    $ordered_quantities = [];
     foreach ($verified_items as $vi) {
-        if ($vi['quantity'] > $vi['stock']) {
+        $product_id = $vi['product_id'];
+        $ordered_quantities[$product_id] = ($ordered_quantities[$product_id] ?? 0) + $vi['quantity'];
+        if ($ordered_quantities[$product_id] > $vi['stock']) {
             $errors[] = 'Insufficient stock for ' . $vi['name'] . ' (Available: ' . $vi['stock'] . ').';
         }
     }
+    ksort($ordered_quantities);
 
     // Handle Bank Transfer receipt upload validation
     $receipt_path   = null;
@@ -118,10 +125,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // 2. Insert order line items and reduce stock
             $item_stmt  = $pdo->prepare('INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (?, ?, ?, ?)');
-            $stock_stmt = $pdo->prepare('UPDATE products SET stock = stock - ? WHERE product_id = ?');
+            $stock_stmt = $pdo->prepare('UPDATE products SET stock = stock - ? WHERE product_id = ? AND stock >= ?');
+            foreach ($ordered_quantities as $product_id => $quantity) {
+                $stock_stmt->execute([$quantity, $product_id, $quantity]);
+                if ($stock_stmt->rowCount() !== 1) {
+                    throw new DomainException('Stock changed while you were checking out. Review your bag and try again.');
+                }
+            }
             foreach ($verified_items as $vi) {
                 $item_stmt->execute([$order_id, $vi['product_id'], $vi['quantity'], $vi['price']]);
-                $stock_stmt->execute([$vi['quantity'], $vi['product_id']]);
             }
 
             // 3. Insert initial tracking timeline step
@@ -142,8 +154,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: ' . BASE_URL . '/order_confirmation.php?order_id=' . $order_id);
             exit;
         } catch (Exception $e) {
-            $pdo->rollBack();
-            $errors[] = 'We could not place your order right now. Please try again.';
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            if ($receipt_path !== null) {
+                $receipt_file = __DIR__ . '/' . $receipt_path;
+                if (is_file($receipt_file)) {
+                    unlink($receipt_file);
+                }
+            }
+            if ($e instanceof DomainException) {
+                $errors[] = $e->getMessage();
+            } else {
+                error_log('PARFUMANTO checkout: ' . $e->getMessage());
+                $errors[] = 'We could not place your order right now. Please try again.';
+            }
         }
     }
 }
@@ -184,8 +209,8 @@ require_once __DIR__ . '/includes/header.php';
                     </div>
 
                     <div class="form-group">
-                        <label for="checkoutPhone" class="form-label">CONTACT PHONE *</label>
-                        <input type="text" id="checkoutPhone" name="phone" class="form-input" value="<?php echo e($phone); ?>" data-required="true" data-label="Contact phone">
+                        <label for="checkoutPhone" class="form-label">CONTACT PHONE / WHATSAPP * (numbers &amp; + only)</label>
+                        <input type="tel" id="checkoutPhone" name="phone" class="form-input" value="<?php echo e($phone); ?>" inputmode="tel" pattern="^\+?[0-9]{7,15}$" data-required="true" data-phone="true" data-label="Contact phone" placeholder="+923001234567" maxlength="16">
                     </div>
 
                     <div class="form-group">
@@ -238,20 +263,20 @@ require_once __DIR__ . '/includes/header.php';
                             </p>
                             <div class="form-group">
                                 <label class="form-label">NAME ON CARD *</label>
-                                <input type="text" class="form-input" placeholder="Claire Moreau" data-required="true" data-label="Name on card">
+                                <input type="text" class="form-input" placeholder="Claire Moreau" autocomplete="off" data-lpignore="true" data-required="true" data-label="Name on card">
                             </div>
                             <div class="form-group">
-                                <label class="form-label">DEMO CARD NUMBER *</label>
-                                <input type="text" class="form-input" placeholder="4242 •••• •••• 4242" maxlength="19" data-required="true" data-minlength="12" data-label="Card number">
+                                <label class="form-label">DEMO CARD NUMBER * (numbers only)</label>
+                                <input type="tel" inputmode="numeric" class="form-input" placeholder="4242 4242 4242 4242" maxlength="19" autocomplete="off" data-lpignore="true" data-card-number="true" data-required="true" data-label="Card number">
                             </div>
                             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
                                 <div class="form-group" style="margin-bottom:0;">
-                                    <label class="form-label">EXPIRY *</label>
-                                    <input type="text" class="form-input" placeholder="09/28" maxlength="5" data-required="true" data-label="Expiry">
+                                    <label class="form-label">EXPIRY (MM/YY) *</label>
+                                    <input type="tel" inputmode="numeric" class="form-input" placeholder="09/28" maxlength="5" autocomplete="off" data-lpignore="true" data-card-expiry="true" data-required="true" data-label="Expiry">
                                 </div>
                                 <div class="form-group" style="margin-bottom:0;">
-                                    <label class="form-label">CVV *</label>
-                                    <input type="password" class="form-input" placeholder="123" maxlength="4" data-required="true" data-minlength="3" data-label="CVV">
+                                    <label class="form-label">CVC / CVV * (3–4 digits)</label>
+                                    <input type="password" inputmode="numeric" class="form-input" placeholder="123" maxlength="4" autocomplete="new-password" data-lpignore="true" data-card-cvv="true" data-required="true" data-label="CVC">
                                 </div>
                             </div>
                         </div>

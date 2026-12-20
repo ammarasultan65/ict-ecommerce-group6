@@ -4,13 +4,36 @@
  * Plain procedural PHP functions with comments for easy understanding.
  */
 
-// Start PHP session safely if it has not been started yet
+// The project folder is placed directly inside XAMPP's htdocs.
+define('BASE_URL', '/' . rawurlencode(basename(dirname(__DIR__))));
+
 if (session_status() === PHP_SESSION_NONE) {
+    // Isolate this store's login and bag from older copies on localhost.
+    session_name('PARFUMANTO_GROUP6');
+    session_set_cookie_params(['path' => BASE_URL . '/', 'httponly' => true, 'samesite' => 'Lax']);
     session_start();
 }
 
-// Base URL path for XAMPP deployment (matches http://localhost/ict-ecommerce-group12)
-define('BASE_URL', '/ict-ecommerce-group12');
+// Validate stored login sessions against the current password hash.
+if (isset($pdo, $_SESSION['user_id'])) {
+    $session_check = $pdo->prepare('SELECT password, role FROM users WHERE user_id = ?');
+    $session_check->execute([(int)$_SESSION['user_id']]);
+    $session_user = $session_check->fetch();
+    if (!$session_user || !hash_equals(
+        (string)($_SESSION['password_version'] ?? ''),
+        hash('sha256', $session_user['password'])
+    )) {
+        $_SESSION = [];
+        session_regenerate_id(true);
+    } else {
+        $_SESSION['user_role'] = $session_user['role'];
+    }
+}
+
+function valid_new_password($password): bool {
+    return is_string($password) && strlen($password) >= 6
+        && strlen($password) <= 72 && strpos($password, "\0") === false;
+}
 
 /**
  * Safely escape text for HTML output to prevent XSS attacks.
@@ -155,6 +178,50 @@ function get_order_steps() {
 }
 
 /**
+ * Cancel an unshipped order and restore its stock exactly once.
+ * Pass the customer ID for customer requests. Admin requests may omit it.
+ */
+function cancel_order(PDO $pdo, int $order_id, ?int $user_id = null): bool {
+    try {
+        $pdo->beginTransaction();
+        $stmt = $pdo->prepare('SELECT user_id, status, payment_status FROM orders WHERE order_id = ? FOR UPDATE');
+        $stmt->execute([$order_id]);
+        $order = $stmt->fetch();
+        if (
+            !$order
+            || ($user_id !== null && (int)$order['user_id'] !== $user_id)
+            || !in_array($order['status'], ['Order placed', 'Processing'], true)
+        ) {
+            $pdo->rollBack();
+            return false;
+        }
+
+        $items = $pdo->prepare('SELECT product_id, quantity FROM order_items WHERE order_id = ? ORDER BY product_id');
+        $items->execute([$order_id]);
+        $restore = $pdo->prepare('UPDATE products SET stock = stock + ? WHERE product_id = ?');
+        foreach ($items->fetchAll() as $item) {
+            $restore->execute([(int)$item['quantity'], (int)$item['product_id']]);
+        }
+
+        $payment_status = $order['payment_status'] === 'Paid' ? 'Refund Pending' : 'Cancelled';
+        $update = $pdo->prepare('UPDATE orders SET status = ?, payment_status = ? WHERE order_id = ?');
+        $update->execute(['Cancelled', $payment_status, $order_id]);
+        $payment = $pdo->prepare('UPDATE payments SET status = ? WHERE order_id = ?');
+        $payment->execute([$payment_status, $order_id]);
+        $tracking = $pdo->prepare('INSERT INTO order_tracking (order_id, status) VALUES (?, ?)');
+        $tracking->execute([$order_id, 'Cancelled']);
+        $pdo->commit();
+        return true;
+    } catch (PDOException $exception) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        error_log('PARFUMANTO cancellation: ' . $exception->getMessage());
+        return false;
+    }
+}
+
+/**
  * Get the user's wishlist product IDs as an array of integers.
  */
 function get_user_wishlist_ids($pdo) {
@@ -215,6 +282,29 @@ function validate_uploaded_image($file, $target_subdir = 'products', $prefix = '
 }
 
 /**
+ * Update an existing bag line and recheck inventory.
+ * Returns the quantity kept in the bag.
+ */
+function update_bag_quantity(PDO $pdo, string $key, int $quantity): int {
+    $item = $_SESSION['cart'][$key] ?? null;
+    if (!$item) {
+        return 0;
+    }
+    if ($quantity > 0) {
+        $stmt = $pdo->prepare('SELECT stock FROM products WHERE product_id = ?');
+        $stmt->execute([$item['product_id']]);
+        $quantity = min($quantity, (int)$stmt->fetchColumn());
+    }
+    if ($quantity <= 0) {
+        unset($_SESSION['cart'][$key]);
+        return 0;
+    }
+
+    $_SESSION['cart'][$key]['quantity'] = $quantity;
+    return $quantity;
+}
+
+/**
  * Count total items currently stored in the PHP session cart.
  */
 function get_session_cart_count() {
@@ -232,11 +322,9 @@ function get_session_cart_count() {
  * Resolve an image path to a browser-usable URL with fallback.
  */
 function asset_url($path) {
+    // Always point to a file inside this project (never an outside website)
     if (empty($path)) {
-        return BASE_URL . '/assets/images/product-coco-mademoiselle.png';
-    }
-    if (strpos($path, 'http://') === 0 || strpos($path, 'https://') === 0) {
-        return $path;
+        return BASE_URL . '/assets/images/product-coco-mademoiselle.jpg';
     }
     return BASE_URL . '/' . ltrim($path, '/');
 }

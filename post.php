@@ -28,7 +28,7 @@ $other_posts = $other_stmt->fetchAll();
 ?>
 
 <section class="page-banner">
-    <img src="<?php echo e(asset_url($post['image'])); ?>" alt="" class="page-banner-bg" aria-hidden="true">
+    <img src="<?php echo BASE_URL; ?>/assets/images/hero-2.jpg" alt="" class="page-banner-bg" aria-hidden="true">
     <div class="container">
         <span class="eyebrow-label"><?php echo date('F j, Y', strtotime($post['post_date'])); ?></span>
         <h1 style="max-width:780px;margin:0 auto;"><?php echo e($post['title']); ?></h1>
@@ -58,7 +58,7 @@ $other_posts = $other_stmt->fetchAll();
                     <h2 class="section-heading" style="font-size:1.25rem;">MORE FROM THE JOURNAL</h2>
                     <span class="section-heading-line"></span>
                 </div>
-                <div class="journal-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+                <div class="journal-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(220px, 100%),1fr));">
                     <?php foreach ($other_posts as $op): ?>
                         <a href="<?php echo BASE_URL; ?>/post.php?id=<?php echo (int)$op['post_id']; ?>" class="luxury-card" style="padding:18px;">
                             <span class="eyebrow-label"><?php echo date('M j, Y', strtotime($op['post_date'])); ?></span>

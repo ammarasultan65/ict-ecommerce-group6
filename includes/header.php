@@ -14,6 +14,7 @@ require_once __DIR__ . '/functions.php';
 $page_title = isset($page_title) ? $page_title . ' | PARFUMANTO' : 'PARFUMANTO — Luxury Perfumery';
 $active_nav = $active_nav ?? '';
 $cart_count = get_session_cart_count();
+$wishlist_count = count(get_user_wishlist_ids($pdo));
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -31,6 +32,8 @@ $cart_count = get_session_cart_count();
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/css/style.css?v=<?php echo filemtime(__DIR__ . '/../css/style.css'); ?>">
 </head>
 <body class="page-fade-in" data-base-url="<?php echo BASE_URL; ?>" data-logged-in="<?php echo is_logged_in() ? '1' : '0'; ?>">
+
+    <a class="skip-to-content" href="#mainContent">Skip to content</a>
 
     <!-- =========================================================
          FIXED SITE HEADER (Announcement Bar + Cream Navbar)
@@ -53,6 +56,13 @@ $cart_count = get_session_cart_count();
                             <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
                         </svg>
                     </button>
+
+                    <a href="<?php echo BASE_URL; ?>/wishlist.php?v=wishlist" class="utility-btn" title="My Wishlist" aria-label="View wishlist">
+                        <span>WISHLIST<?php echo is_logged_in() ? ' (<span id="headerWishlistCount">' . (int)$wishlist_count . '</span>)' : ''; ?></span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M12 20.5s-7.5-4.7-9.5-9.2C1 7.8 3.2 4.5 6.7 4.5c2 0 3.7 1.1 5.3 2.9 1.6-1.8 3.3-2.9 5.3-2.9 3.5 0 5.7 3.3 4.2 6.8-2 4.5-9.5 9.2-9.5 9.2z"/>
+                        </svg>
+                    </a>
 
                     <?php if (is_logged_in()): ?>
                         <a href="<?php echo BASE_URL; ?>/account.php" class="utility-btn" title="My Account">
@@ -95,8 +105,11 @@ $cart_count = get_session_cart_count();
 
                 <!-- Left Navigation Links (Desktop) -->
                 <ul class="nav-group nav-left">
+                    <li class="nav-item">
+                        <a href="<?php echo BASE_URL; ?>/index.php" class="nav-link <?php echo $active_nav === 'home' ? 'active' : ''; ?>"<?php echo $active_nav === 'home' ? ' aria-current="page"' : ''; ?>>HOME</a>
+                    </li>
                     <li class="nav-item has-dropdown">
-                        <a href="<?php echo BASE_URL; ?>/shop.php" class="nav-link <?php echo $active_nav === 'shop' ? 'active' : ''; ?>">
+                        <a href="<?php echo BASE_URL; ?>/shop.php" class="nav-link <?php echo $active_nav === 'shop' ? 'active' : ''; ?>"<?php echo $active_nav === 'shop' ? ' aria-current="page"' : ''; ?>>
                             SHOP <span class="caret" aria-hidden="true">&#9662;</span>
                         </a>
                         <div class="nav-dropdown" role="menu">
@@ -105,13 +118,14 @@ $cart_count = get_session_cart_count();
                             <a href="<?php echo BASE_URL; ?>/shop.php?category=2" role="menuitem">Men</a>
                             <a href="<?php echo BASE_URL; ?>/shop.php?category=3" role="menuitem">Unisex</a>
                             <a href="<?php echo BASE_URL; ?>/wishlist.php" role="menuitem">My Wishlist</a>
+                            <a href="<?php echo BASE_URL; ?>/orders.php" role="menuitem">My Orders</a>
                         </div>
                     </li>
                     <li class="nav-item">
-                        <a href="<?php echo BASE_URL; ?>/shop.php#brands" class="nav-link <?php echo $active_nav === 'brands' ? 'active' : ''; ?>">BRANDS</a>
+                        <a href="<?php echo BASE_URL; ?>/shop.php#brands" class="nav-link <?php echo $active_nav === 'brands' ? 'active' : ''; ?>"<?php echo $active_nav === 'brands' ? ' aria-current="page"' : ''; ?>>BRANDS</a>
                     </li>
                     <li class="nav-item">
-                        <a href="<?php echo BASE_URL; ?>/about.php" class="nav-link <?php echo $active_nav === 'about' ? 'active' : ''; ?>">ABOUT</a>
+                        <a href="<?php echo BASE_URL; ?>/about.php" class="nav-link <?php echo $active_nav === 'about' ? 'active' : ''; ?>"<?php echo $active_nav === 'about' ? ' aria-current="page"' : ''; ?>>ABOUT</a>
                     </li>
                 </ul>
 
@@ -129,10 +143,13 @@ $cart_count = get_session_cart_count();
                 <!-- Right Navigation Links (Desktop) -->
                 <ul class="nav-group nav-right">
                     <li class="nav-item">
-                        <a href="<?php echo BASE_URL; ?>/journal.php" class="nav-link <?php echo $active_nav === 'journal' ? 'active' : ''; ?>">JOURNAL</a>
+                        <a href="<?php echo BASE_URL; ?>/orders.php" class="nav-link <?php echo $active_nav === 'orders' ? 'active' : ''; ?>"<?php echo $active_nav === 'orders' ? ' aria-current="page"' : ''; ?>>ORDERS</a>
                     </li>
                     <li class="nav-item">
-                        <a href="<?php echo BASE_URL; ?>/contact.php" class="nav-link <?php echo $active_nav === 'contact' ? 'active' : ''; ?>">CONTACT</a>
+                        <a href="<?php echo BASE_URL; ?>/journal.php" class="nav-link <?php echo $active_nav === 'journal' ? 'active' : ''; ?>"<?php echo $active_nav === 'journal' ? ' aria-current="page"' : ''; ?>>JOURNAL</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="<?php echo BASE_URL; ?>/contact.php" class="nav-link <?php echo $active_nav === 'contact' ? 'active' : ''; ?>"<?php echo $active_nav === 'contact' ? ' aria-current="page"' : ''; ?>>CONTACT</a>
                     </li>
                     <?php if (is_admin()): ?>
                         <li class="nav-item">
@@ -180,7 +197,7 @@ $cart_count = get_session_cart_count();
             <span class="brand-wordmark-sm">PARFUMANTO</span>
             <button type="button" class="icon-close-btn" id="mobileMenuClose" aria-label="Close menu">&times;</button>
         </div>
-        <nav class="mobile-drawer-links">
+        <nav class="mobile-drawer-links" aria-label="Mobile navigation">
             <a href="<?php echo BASE_URL; ?>/index.php">Home</a>
             <a href="<?php echo BASE_URL; ?>/shop.php">Shop All</a>
             <a href="<?php echo BASE_URL; ?>/shop.php?category=1">Women</a>
@@ -190,6 +207,7 @@ $cart_count = get_session_cart_count();
             <a href="<?php echo BASE_URL; ?>/journal.php">Journal</a>
             <a href="<?php echo BASE_URL; ?>/contact.php">Contact</a>
             <a href="<?php echo BASE_URL; ?>/wishlist.php">Wishlist</a>
+            <a href="<?php echo BASE_URL; ?>/orders.php">My Orders</a>
             <?php if (is_logged_in()): ?>
                 <a href="<?php echo BASE_URL; ?>/account.php">My Account</a>
                 <?php if (is_admin()): ?>
@@ -235,4 +253,4 @@ $cart_count = get_session_cart_count();
     <!-- Server Flash Messages -->
     <?php display_flash(); ?>
 
-    <main id="mainContent">
+    <main id="mainContent" tabindex="-1">
