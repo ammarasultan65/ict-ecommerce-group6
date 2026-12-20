@@ -41,6 +41,13 @@ function database_setup_error(string $message): void {
     exit;
 }
 
+if (!extension_loaded('pdo_mysql')) {
+    database_setup_error(
+        'The PDO MySQL extension is unavailable. '
+        . 'Enable pdo_mysql in php.ini and restart Apache.'
+    );
+}
+
 try {
     $pdo = new PDO($dsn, $db_user, $db_pass, $options);
     $requiredTables = [
