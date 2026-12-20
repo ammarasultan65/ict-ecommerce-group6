@@ -281,7 +281,7 @@ INSERT INTO `group6_store`.`products` (`product_id`, `name`, `brand`, `descripti
 SELECT `product_id`, `name`, `brand`, `description`, `fragrance_type`, `notes`, `price`, `stock`, `image`, `category_id`, `featured`, `created_at`
 FROM (
     SELECT 1 AS `product_id`, 'Coco Mademoiselle' AS `name`, 'Chanel' AS `brand`, 'An irresistible, luminous ambery-floral composition crafted for an independent spirit. Sparkling Calabrian orange opens into a sensual heart of Turkish rose and jasmine before settling into refined patchouli and white musk.' AS `description`, 'Floral' AS `fragrance_type`, 'Top: Orange, Bergamot, Grapefruit | Heart: Rose, Jasmine, Litchi | Base: Patchouli, Vetiver, Vanilla, White Musk' AS `notes`, 158.00 AS `price`, 24 AS `stock`, 'assets/images/product-coco-mademoiselle.jpg' AS `image`, 1 AS `category_id`, 1 AS `featured`, '2026-01-15 10:00:00' AS `created_at`
-    UNION ALL SELECT 2, 'Amber No. 6', 'Parfumanto', 'A warm amber fragrance from the Parfumanto demo collection, with bergamot over resin, cedar and dry woods.', 'Woody Amber', 'Top: Bergamot, Pink Pepper | Heart: Amber Resin, Cedar | Base: Sandalwood, Benzoin', 178.00, 18, 'assets/images/hero-2.jpg', 3, 1, '2026-01-16 10:00:00'
+    UNION ALL SELECT 2, 'Amber No. 6', 'Parfumanto', 'A warm amber fragrance from the Parfumanto demo collection, with bergamot over resin, cedar and dry woods.', 'Woody Amber', 'Top: Bergamot, Pink Pepper | Heart: Amber Resin, Cedar | Base: Sandalwood, Benzoin', 178.00, 18, 'assets/images/product-amber-no-6.jpg', 3, 1, '2026-01-16 10:00:00'
     UNION ALL SELECT 3, 'Blanche', 'Byredo', 'A study in purity, crisp linen, and bare skin. Blanche balances luminous aldehydes and delicate white rose with soft peony, violet, and a lingering whisper of sandalwood and musk.', 'Fresh Floral', 'Top: Aldehydes, Pink Pepper, White Rose | Heart: Neroli, Peony, Violet | Base: Blonde Woods, Musk, Sandalwood', 165.00, 20, 'assets/images/product-blanche.jpg', 1, 1, '2026-01-17 10:00:00'
     UNION ALL SELECT 4, 'Honour', 'Amouage', 'Inspired by Madame Butterfly, Honour is an opulent white-floral extrait celebrating grace and devotion. Tuberose, gardenia, and jasmine bloom over warm frankincense and resinous amber.', 'White Floral', 'Top: Pepper, Rhubarb, Coriander | Heart: Jasmine, Tuberose, Gardenia, Lily of the Valley | Base: Vetiver, Opoponax, Amber, Frankincense', 210.00, 14, 'assets/images/product-honour.jpg', 1, 1, '2026-01-18 10:00:00'
     UNION ALL SELECT 5, 'Baccarat Rouge 540', 'Maison Francis Kurkdjian', 'Luminous and poetic, this iconic woody ambery fragrance rests on the skin like an amber, floral, and cedarwood breeze. Crafted with rare saffron and mineral ambergris.', 'Amber Floral', 'Top: Saffron, Jasmine | Heart: Amberwood, Ambergris | Base: Fir Resin, Cedar', 325.00, 12, 'assets/images/product-baccarat.jpg', 3, 0, '2026-01-20 10:00:00'
@@ -396,7 +396,11 @@ WHERE product.product_id = 2 AND product.brand = 'Tom Ford' AND product.name = C
 
 UPDATE `group6_store`.`products`
 SET name = 'Amber No. 6', brand = 'Parfumanto', description = 'A warm amber fragrance from the Parfumanto demo collection, with bergamot over resin, cedar and dry woods.',
-    fragrance_type = 'Woody Amber', notes = 'Top: Bergamot, Pink Pepper | Heart: Amber Resin, Cedar | Base: Sandalwood, Benzoin', image = 'assets/images/hero-2.jpg'
+    fragrance_type = 'Woody Amber', notes = 'Top: Bergamot, Pink Pepper | Heart: Amber Resin, Cedar | Base: Sandalwood, Benzoin', image = 'assets/images/product-amber-no-6.jpg'
 WHERE product_id = 2 AND brand = 'Tom Ford' AND name = CONCAT('Vanilla ', 'Sex');
+
+UPDATE `group6_store`.`products`
+SET image = 'assets/images/product-amber-no-6.jpg'
+WHERE product_id = 2 AND name = 'Amber No. 6' AND image = 'assets/images/hero-2.jpg';
 
 COMMIT;

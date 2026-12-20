@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PARFUMANTO — Group 6 Project Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burgundy-dark: #2a0e13;
+    --burgundy: #4a1a22;
+    --ivory: #f7f1e8;
+    --cream: #efe6d8;
+    --gold: #b99a62;
+    --text-dark: #241316;
+    --text-muted: #76645d;
+    --border: rgba(42, 26, 28, 0.14);
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+
+  body {
+    background: #1a0b0e;
+    font-family: var(--font-sans);
+    color: var(--text-dark);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .deck {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 0;
+  }
+
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: var(--ivory);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+    break-after: page;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  }
+
+  .slide.dark {
+    background: var(--burgundy-dark);
+    color: var(--ivory);
+  }
+
+  /* Slide Header */
+  .slide-topbar {
+    height: 62px;
+    border-bottom: 1px solid var(--border);
+    padding: 0 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .member-badge {
+    background: var(--burgundy-dark);
+    color: var(--ivory);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 5px 10px;
+  }
+  .member-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-dark);
+  }
+  .topbar-brand {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    letter-spacing: 0.24em;
+    color: var(--text-muted);
+  }
+
+  /* Slide Body */
+  .slide-body {
+    flex: 1;
+    padding: 36px 56px 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .eyebrow {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #9e824c;
+    margin-bottom: 8px;
+  }
+  .slide-title {
+    font-family: var(--font-serif);
+    font-size: 46px;
+    font-weight: 400;
+    line-height: 1.08;
+    color: var(--burgundy-dark);
+  }
+  .gold-rule {
+    width: 58px;
+    height: 2px;
+    background: var(--gold);
+    margin: 14px 0 26px;
+    flex-shrink: 0;
+  }
+
+  /* Slide Footer */
+  .slide-footer {
+    height: 48px;
+    padding: 0 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+  .slide.dark .slide-footer {
+    color: rgba(247, 241, 232, 0.55);
+  }
+
+  /* Cover Slide */
+  .cover-main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    align-items: center;
+    padding: 46px 68px 34px;
+    gap: 48px;
+  }
+  .cover-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .cover-title {
+    font-family: var(--font-serif);
+    font-size: 68px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--ivory);
+    line-height: 1.02;
+    margin-bottom: 20px;
+  }
+  .cover-subtitle {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 28px;
+    color: rgba(247, 241, 232, 0.88);
+    line-height: 1.28;
+    margin-bottom: 22px;
+  }
+  .cover-meta {
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: rgba(247, 241, 232, 0.82);
+  }
+  .cover-meta strong { color: #fff; font-weight: 500; }
+  .cover-frame {
+    border: 1px solid rgba(185, 154, 98, 0.35);
+    padding: 12px;
+  }
+  .cover-frame img {
+    width: 100%;
+    height: 410px;
+    object-fit: cover;
+    display: block;
+  }
+  .cover-team-bar {
+    background: var(--ivory);
+    border-top: 3px solid var(--gold);
+    padding: 18px 56px 22px;
+    color: var(--text-dark);
+    flex-shrink: 0;
+  }
+  .cover-team-label {
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .cover-team-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 14px;
+  }
+  .cover-member strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--burgundy-dark);
+    margin-bottom: 2px;
+  }
+  .cover-member span {
+    display: block;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  /* Layout helpers */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; flex: 1; min-height: 0; }
+  .grid-2-wide { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 30px; flex: 1; min-height: 0; align-items: center; }
+  .grid-2-code { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 30px; flex: 1; min-height: 0; align-items: center; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; flex: 1; min-height: 0; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .stack { display: flex; flex-direction: column; gap: 20px; justify-content: center; }
+
+  /* Cards */
+  .card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    padding: 26px 28px;
+  }
+  .card.cream { background: var(--cream); }
+  .card.burgundy {
+    background: var(--burgundy-dark);
+    color: var(--ivory);
+    border-color: var(--burgundy-dark);
+  }
+  .card h3 {
+    font-family: var(--font-serif);
+    font-size: 25px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    color: var(--burgundy-dark);
+  }
+  .card.cream h3.sans-title, .card h3.sans-title {
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .card.burgundy h3 { color: var(--ivory); }
+  .card p, .card li {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #3a2a2c;
+  }
+  .card.burgundy p, .card.burgundy li { color: rgba(247, 241, 232, 0.86); }
+  .card ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .card ul li { padding-left: 18px; position: relative; }
+  .card ul li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* Flow Steps */
+  .flow-row {
+    display: grid;
+    grid-template-columns: 1fr 24px 1fr 24px 1fr 24px 1fr;
+    align-items: stretch;
+    margin-bottom: 30px;
+  }
+  .flow-row-3 {
+    display: grid;
+    grid-template-columns: 1fr 34px 1fr 34px 1fr;
+    align-items: stretch;
+    margin-bottom: 30px;
+  }
+  .flow-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 20px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .flow-box.dark-box {
+    background: var(--burgundy-dark);
+    color: var(--ivory);
+    border-color: var(--burgundy-dark);
+  }
+  .flow-step {
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .flow-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+  .flow-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .flow-box.dark-box .flow-sub { color: rgba(247, 241, 232, 0.72); }
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 18px;
+  }
+
+  /* Code Box */
+  .code-panel {
+    background: var(--burgundy-dark);
+    color: #f4ebe0;
+    padding: 22px 26px;
+    border: 1px solid rgba(185, 154, 98, 0.22);
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+  }
+  .code-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(247, 241, 232, 0.16);
+  }
+  .code-panel pre {
+    font-family: var(--font-mono);
+    font-size: 12.2px;
+    line-height: 1.62;
+    white-space: pre-wrap;
+    color: #f4ebe0;
+    font-variant-ligatures: none;
+  }
+  .code-panel .cm { color: #b79f8b; }
+  .code-panel .kw { color: #d7b779; }
+
+  /* Screenshot frame */
+  .shot-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(42, 14, 19, 0.08);
+    display: flex;
+    flex-direction: column;
+  }
+  .shot-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid rgba(42, 26, 28, 0.08);
+  }
+  .shot-caption {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    text-align: center;
+    padding-top: 9px;
+  }
+
+  /* Swatches */
+  .swatch {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 10px 10px 14px;
+    text-align: center;
+  }
+  .swatch-color { height: 76px; margin-bottom: 10px; }
+  .swatch strong { display: block; font-size: 12.5px; font-weight: 500; }
+  .swatch span { font-size: 11px; color: var(--text-muted); }
+
+  /* Tables */
+  table.slide-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  table.slide-table th {
+    background: var(--burgundy-dark);
+    color: var(--ivory);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 13px 18px;
+  }
+  table.slide-table td {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    color: #2c1c1e;
+  }
+  table.slide-table tr:last-child td { border-bottom: none; }
+  .pass-pill {
+    display: inline-block;
+    background: #e5efe7;
+    color: #205232;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    letter-spacing: 0.06em;
+  }
+
+  /* Inline code */
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: rgba(42, 14, 19, 0.07);
+    padding: 1px 5px;
+    font-variant-ligatures: none;
+    white-space: nowrap;
+  }
+  .slide-title code, .card h3 code {
+    background: transparent;
+    padding: 0;
+  }
+  .card.burgundy code { background: rgba(255, 255, 255, 0.12); color: #f6e7cb; }
+
+  /* Presentation helper bar (hidden in print) */
+  .nav-hint {
+    position: fixed;
+    bottom: 16px;
+    right: 18px;
+    background: rgba(42, 14, 19, 0.9);
+    color: var(--ivory);
+    border: 1px solid rgba(185, 154, 98, 0.45);
+    padding: 8px 14px;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    z-index: 999;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .nav-hint button {
+    background: transparent;
+    border: 1px solid rgba(247, 241, 232, 0.35);
+    color: var(--ivory);
+    padding: 3px 9px;
+    cursor: pointer;
+    font-size: 11px;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .deck { padding: 0; gap: 0; }
+    .slide { box-shadow: none; }
+    .nav-hint { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- SLIDE 1: COVER -->
+<section class="slide dark">
+  <div class="cover-main">
+    <div>
+      <div class="cover-eyebrow">Air University &middot; NCSA &middot; Fall 2026</div>
+      <h1 class="cover-title">PARFUMANTO</h1>
+      <div class="cover-subtitle">A Database-Driven Perfume<br>E-Commerce Website</div>
+      <div class="gold-rule" style="margin:18px 0 22px;"></div>
+      <div class="cover-meta">
+        <div><strong>Course:</strong> Application of ICT (CS-181 / CS-181L)</div>
+        <div><strong>Program:</strong> BS Embedded Systems Security (Semester I)</div>
+        <div><strong>Instructor:</strong> Abdul Ghafoor</div>
+        <div><strong>Stack:</strong> HTML5 &middot; CSS3 &middot; JavaScript &middot; PHP &middot; MySQL &middot; XAMPP</div>
+      </div>
+    </div>
+    <div class="cover-frame">
+      <img src="assets/hero-1.jpg" alt="PARFUMANTO perfume bottle">
+    </div>
+  </div>
+  <div class="cover-team-bar">
+    <div class="cover-team-label">GROUP 6 — TEAM MEMBERS &amp; ROLES</div>
+    <div class="cover-team-grid">
+      <div class="cover-member"><strong>01. Ammara Sultan</strong><span>2604279 &middot; Lead &amp; DevOps</span></div>
+      <div class="cover-member"><strong>02. Ammara Basharat</strong><span>2604303 &middot; UI/UX Designer</span></div>
+      <div class="cover-member"><strong>03. Sanaullah Kakar</strong><span>2604276 &middot; Front-end</span></div>
+      <div class="cover-member"><strong>04. Zainab Abbas</strong><span>2604273 &middot; JavaScript</span></div>
+      <div class="cover-member"><strong>05. Shahzar Ali</strong><span>2605254 &middot; Back-end PHP</span></div>
+      <div class="cover-member"><strong>06. Athar Imran</strong><span>2604277 &middot; Database</span></div>
+      <div class="cover-member"><strong>07. Pirah Qureshi</strong><span>2604307 &middot; Content &amp; QA</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 2: SYSTEM OVERVIEW -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">01</span><span class="member-label">Ms. Ammara Sultan &middot; Project Lead &amp; DevOps</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">System Overview</div>
+    <h2 class="slide-title">One Integrated E-Commerce Store</h2>
+    <div class="gold-rule"></div>
+    <div class="grid-2-wide">
+      <div class="shot-card">
+        <img src="assets/home_ready.png" alt="PARFUMANTO Home Page Best Sellers with new matching Amber No. 6 image" style="height:405px;object-fit:cover;object-position:center 72%;">
+        <div class="shot-caption">Updated Best Sellers on Home: cohesive 4-bottle grid incl. new Amber No. 6 studio photo</div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <h3>Customer Experience</h3>
+          <ul>
+            <li>Browse, search, and filter 12 luxury fragrances</li>
+            <li>Save favourites to Wishlist &amp; build Shopping Bag</li>
+            <li>Register, sign in, check out &amp; track orders</li>
+          </ul>
+        </div>
+        <div class="card cream">
+          <h3 class="sans-title">Administrator Control</h3>
+          <ul>
+            <li>Manage products, categories &amp; stock levels</li>
+            <li>Process orders, verify receipts &amp; publish Journal posts</li>
+            <li>Inspect customer messages &amp; subscribers</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@ammarasultan65 &middot; 2604279</span><span>Slide 02</span></div>
+</section>
+
+<!-- SLIDE 3: DEVOPS & XAMPP -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">01</span><span class="member-label">Ms. Ammara Sultan &middot; Project Lead &amp; DevOps</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">DevOps &amp; Local Deployment</div>
+    <h2 class="slide-title">GitHub Workflow &amp; XAMPP Setup</h2>
+    <div class="gold-rule"></div>
+    <div class="flow-row">
+      <div class="flow-box dark-box"><div class="flow-step">Step 01</div><div class="flow-title">Main Repo</div><div class="flow-sub">Group 6 GitHub repo</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box"><div class="flow-step">Step 02</div><div class="flow-title">Role Branches</div><div class="flow-sub">Isolated feature work</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box"><div class="flow-step">Step 03</div><div class="flow-title">Commits &amp; PRs</div><div class="flow-sub">Code review &amp; merge</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box dark-box"><div class="flow-step">Step 04</div><div class="flow-title">XAMPP Deploy</div><div class="flow-sub">Live on localhost</div></div>
+    </div>
+    <div class="grid-2" style="align-items:start;">
+      <div class="card">
+        <h3>Local Deployment Steps</h3>
+        <ul>
+          <li>Place project inside <code>C:\xampp\htdocs\ict-ecommerce-group6</code></li>
+          <li>Start <strong>Apache</strong> and <strong>MySQL</strong> in XAMPP Control Panel</li>
+          <li>Import <code>database.sql</code> via <strong>phpMyAdmin</strong> (13 tables)</li>
+          <li>Open <code>http://localhost/ict-ecommerce-group6/</code></li>
+        </ul>
+      </div>
+      <div class="card cream">
+        <h3 class="sans-title">Integration Ownership</h3>
+        <ul>
+          <li>Coordinated 7 member branches into <code>main</code></li>
+          <li>Configured <code>includes/db_connect.php</code> &amp; <code>404.php</code></li>
+          <li>Authored <code>README.md</code> &amp; setup guides</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@ammarasultan65 &middot; 2604279</span><span>Slide 03</span></div>
+</section>
+
+<!-- SLIDE 4: DB CONNECT CODE PROOF -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">01</span><span class="member-label">Ms. Ammara Sultan &middot; Project Lead &amp; DevOps</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Code Proof &amp; Explanation</div>
+    <h2 class="slide-title">Connecting PHP to MySQL Safely</h2>
+    <div class="gold-rule"></div>
+    <div class="grid-2-code">
+      <div class="code-panel">
+        <div class="code-header"><span>includes/db_connect.php</span><span>PDO Connection</span></div>
+<pre>$db_host = 'localhost';
+$db_port = getenv('DB_PORT') ?: '3306';
+$db_name = 'group6_store';
+$dsn = "mysql:host=$db_host;port=$db_port;dbname=$db_name;charset=utf8mb4";
+
+$options = [
+    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES   => false,
+];
+
+try {
+    $pdo = new PDO($dsn, 'root', '', $options);
+    <span class="cm">// Verifies all 12 core tables + password_recovery exist</span>
+} catch (PDOException $exception) {
+    database_setup_error('Cannot connect to "group6_store"...');
+}</pre>
+      </div>
+      <div class="card">
+        <h3>Why This Matters</h3>
+        <ul>
+          <li><strong>Single Connection Point:</strong> Loaded once per request in <code>includes/db_connect.php</code>.</li>
+          <li><strong>Real Prepared Statements:</strong> <code>ATTR_EMULATE_PREPARES =&gt; false</code> enforces native SQL-injection protection.</li>
+          <li><strong>Clean Error Handling:</strong> Returns an HTTP 503 plain-text setup guide if MySQL is stopped or tables are missing.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@ammarasultan65 &middot; 2604279</span><span>Slide 04</span></div>
+</section>
+
+<!-- SLIDE 5: PALETTE & TYPOGRAPHY -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">02</span><span class="member-label">Ms. Ammara Basharat &middot; UI/UX Designer</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Visual Identity</div>
+    <h2 class="slide-title">Editorial Palette &amp; Typography</h2>
+    <div class="gold-rule"></div>
+    <div class="grid-2" style="margin-bottom:28px;flex:0 0 auto;">
+      <div class="card">
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">Typography Pairing</div>
+        <div style="font-family:var(--font-serif);font-size:38px;margin-bottom:10px;color:var(--burgundy-dark);">Cormorant Garamond</div>
+        <p>Used for headings and editorial storytelling to evoke luxury French perfumery.</p>
+      </div>
+      <div class="card cream">
+        <div style="font-size:14px;font-weight:500;margin-bottom:12px;">UI &amp; Controls Font</div>
+        <div style="font-family:var(--font-sans);font-size:24px;letter-spacing:0.18em;margin-bottom:14px;">JOST SANS-SERIF</div>
+        <p>Used for navigation, price tags, buttons, and form labels for crisp readability.</p>
+      </div>
+    </div>
+    <div class="grid-5">
+      <div class="swatch"><div class="swatch-color" style="background:#2A0E13;"></div><strong>Deep Burgundy</strong><span>#2A0E13</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#4A1A22;"></div><strong>Velvet Wine</strong><span>#4A1A22</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F7F1E8;border:1px solid #e0d6c8;"></div><strong>Warm Ivory</strong><span>#F7F1E8</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#EFE6D8;"></div><strong>Soft Cream</strong><span>#EFE6D8</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#B99A62;"></div><strong>Muted Gold</strong><span>#B99A62</span></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@ammarabasharat &middot; 2604303</span><span>Slide 05</span></div>
+</section>
+
+<!-- SLIDE 6: SHARED TEMPLATES & GRID -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">02</span><span class="member-label">Ms. Ammara Basharat &middot; UI/UX Designer</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Architecture &amp; Responsiveness</div>
+    <h2 class="slide-title">Shared Templates &amp; Mobile-First Grid</h2>
+    <div class="gold-rule"></div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Shared Shell</h3>
+        <ul>
+          <li><code>includes/header.php</code> renders announcement bar, navbar, search overlay &amp; PHP-backed cart drawer</li>
+          <li><code>includes/footer.php</code> renders contact line, links, socials &amp; 3 JS scripts</li>
+        </ul>
+      </div>
+      <div class="card cream">
+        <h3 class="sans-title">Responsive Breakpoints</h3>
+        <ul>
+          <li><strong>Mobile (&lt; 640px):</strong> 1-column cards &amp; slide-in drawer menu</li>
+          <li><strong>Tablet (&ge; 640px):</strong> 2-column product grid</li>
+          <li><strong>Desktop (&ge; 960px):</strong> Split hero &amp; 4-column grid</li>
+        </ul>
+      </div>
+      <div class="card burgundy">
+        <h3>Theory Deliverables</h3>
+        <ul>
+          <li>Complete storefront &amp; admin sitemap</li>
+          <li>Low-fidelity wireframes</li>
+          <li>Colour &amp; font rationale</li>
+          <li>Cohesive 1:1 white-background bottle photography</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@ammarabasharat &middot; 2604303</span><span>Slide 06</span></div>
+</section>
+
+<!-- SLIDE 7: CSS TOKENS -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">02</span><span class="member-label">Ms. Ammara Basharat &middot; UI/UX Designer</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Code Proof &amp; Explanation</div>
+    <h2 class="slide-title">Hero Crossfade &amp; Theme Tokens</h2>
+    <div class="gold-rule"></div>
+    <div class="grid-2-code">
+      <div class="code-panel">
+        <div class="code-header"><span>css/style.css</span><span>Design Tokens &amp; Transitions</span></div>
+<pre>:root {
+  --burgundy-dark: #2a0e13;
+  --ivory:         #f7f1e8;
+  --champagne:     #b99a62;
+}
+.hero-slide {
+  position: absolute; inset: 0;
+  opacity: 0; transition: opacity 1.1s ease;
+}
+.hero-slide.is-active { opacity: 1; }
+[data-reveal] {
+  opacity: 0; transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s;
+}
+[data-reveal].is-visible { opacity: 1; transform: none; }</pre>
+      </div>
+      <div class="card">
+        <h3>Design Engineering</h3>
+        <ul>
+          <li><strong>CSS Variables:</strong> One change in <code>:root</code> updates the entire brand palette across all pages.</li>
+          <li><strong>Smooth Crossfade:</strong> Overlapping <code>.hero-slide</code> layers fade over 1.1s without layout jump.</li>
+          <li><strong>Reliable Visibility:</strong> <code>js/main.js</code> applies <code>.is-visible</code> immediately on load so sections never stay hidden.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@ammarabasharat &middot; 2604303</span><span>Slide 07</span></div>
+</section>
+
+<!-- SLIDE 8: ABOUT & CONTACT -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">03</span><span class="member-label">Sanaullah Kakar &middot; Front-end Developer</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Informational Pages</div>
+    <h2 class="slide-title">About Us &amp; Contact Us Pages</h2>
+    <div class="gold-rule"></div>
+    <div class="grid-2" style="align-items:center;">
+      <div class="shot-card">
+        <img src="assets/about.png" alt="About Us page showing story, mission, vision, and Group 6" style="height:370px;object-fit:cover;object-position:top;">
+        <div class="shot-caption">about.php — Brand story, mission, vision &amp; 7-member Group 6 roster</div>
+      </div>
+      <div class="shot-card">
+        <img src="assets/contact.png" alt="Contact Us page showing Islamabad NCSA AU details" style="height:370px;object-fit:cover;object-position:top;">
+        <div class="shot-caption">contact.php — Validated concierge form, NCSA AU Islamabad salon &amp; map</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@sanaullah-kakar &middot; 2604276</span><span>Slide 08</span></div>
+</section>
+
+<!-- SLIDE 9: VALIDATION & MAP -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">03</span><span class="member-label">Sanaullah Kakar &middot; Front-end Developer</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Forms &amp; Location</div>
+    <h2 class="slide-title">Two-Layer Validation &amp; Google Map</h2>
+    <div class="gold-rule"></div>
+    <div class="flow-row">
+      <div class="flow-box"><div class="flow-step">01</div><div class="flow-title">User Input</div><div class="flow-sub">Name, email, message</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box dark-box"><div class="flow-step">02</div><div class="flow-title">JS Validation</div><div class="flow-sub">Instant inline feedback</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box"><div class="flow-step">03</div><div class="flow-title">PHP Validation</div><div class="flow-sub">Server security check</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box dark-box"><div class="flow-step">04</div><div class="flow-title">MySQL Save</div><div class="flow-sub">Stored in messages</div></div>
+    </div>
+    <div class="grid-2" style="align-items:start;">
+      <div class="card">
+        <h3>Why Validate Twice?</h3>
+        <p>JavaScript gives instant UX feedback without reloading, while PHP protects the database if someone bypasses browser checks.</p>
+      </div>
+      <div class="card cream">
+        <h3 class="sans-title">Embedded Google Map</h3>
+        <p>Uses a responsive HTML <code>&lt;iframe&gt;</code> with <code>?output=embed</code> pointing to <strong>NCSA AU, E9, Islamabad</strong> without requiring an API key.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@sanaullah-kakar &middot; 2604276</span><span>Slide 09</span></div>
+</section>
+
+<!-- SLIDE 10: CONTACT CODE PROOF -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">03</span><span class="member-label">Sanaullah Kakar &middot; Front-end Developer</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Code Proof &amp; Explanation</div>
+    <h2 class="slide-title">Inquiry Storage &amp; Map Embed</h2>
+    <div class="gold-rule"></div>
+    <div class="grid-2-code">
+      <div class="code-panel">
+        <div class="code-header"><span>contact.php</span><span>Server Validation + Map Iframe</span></div>
+<pre>if (strlen($message) &lt; 10) {
+    $errors[] = 'Your message must be at least 10 characters.';
+}
+if (empty($errors)) {
+    $stmt = $pdo->prepare(
+        'INSERT INTO messages (name, email, phone, subject, message)
+         VALUES (?, ?, ?, ?, ?)'
+    );
+    $stmt->execute([$name, $email, $phone, $subject, $message]);
+}
+
+&lt;iframe
+  src="https://www.google.com/maps?q=National+Cyber+Security+Academy,
+       Air+University,E-9,Islamabad,Pakistan&amp;output=embed"
+  width="100%" height="300" loading="lazy"&gt;&lt;/iframe&gt;</pre>
+      </div>
+      <div class="card">
+        <h3>Key Concepts Demonstrated</h3>
+        <ul>
+          <li><strong>Semantic HTML5:</strong> <code>&lt;section&gt;</code>, <code>&lt;label for&gt;</code>, and ARIA attributes.</li>
+          <li><strong>Data Attributes:</strong> <code>data-validate="true"</code> hooks into <code>js/validation.js</code> automatically.</li>
+          <li><strong>Admin Visibility:</strong> Saved messages appear immediately in <code>admin/messages.php</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@sanaullah-kakar &middot; 2604276</span><span>Slide 10</span></div>
+</section>
+
+<!-- SLIDE 11: ZAINAB — INTERACTIVE STOREFRONT (UPDATED) -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">04</span><span class="member-label">Ms. Zainab Abbas &middot; JavaScript Developer</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Interactive Storefront &middot; No API</div>
+    <h2 class="slide-title">Local Live Search, Slider &amp; Controls</h2>
+    <div class="gold-rule"></div>
+    <div class="grid-2-wide">
+      <div class="shot-card">
+        <img src="assets/shop.png" alt="PARFUMANTO Shop page with filters and clean white-background product photos" style="height:400px;object-fit:cover;object-position:top;">
+        <div class="shot-caption">shop.php — Sidebar filters, local live search, wishlist hearts &amp; PHP Add-to-Cart forms</div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <h3>Local Search Overlay (<code>js/main.js</code>)</h3>
+          <p><code>includes/header.php</code> embeds the catalog into <code>window.PARFUMANTO_PRODUCTS</code>. As you type 2+ letters, a plain <code>for</code> loop filters up to 6 matches — <strong>zero API or <code>fetch()</code> calls</strong>.</p>
+        </div>
+        <div class="card cream">
+          <h3 class="sans-title">Hero Slider &amp; Page Controls</h3>
+          <p>Uses <code>setInterval(..., 5500)</code> for the hero slider, switches bottle-size prices (30/50/100 ML), toggles accordions &amp; gallery thumbnails, and shows <code>[data-reveal]</code> sections cleanly on load.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@zainababbas540 &middot; 2604273</span><span>Slide 11</span></div>
+</section>
+
+<!-- SLIDE 12: ZAINAB — SIMPLE JS + PHP FORMS ARCHITECTURE (UPDATED) -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">04</span><span class="member-label">Ms. Zainab Abbas &middot; JavaScript Developer</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Simple JS &amp; Form Architecture</div>
+    <h2 class="slide-title">Shopping Bag, Wishlist &amp; Form Checks</h2>
+    <div class="gold-rule"></div>
+    <div class="flow-row">
+      <div class="flow-box"><div class="flow-step">Action</div><div class="flow-title">Add to Cart</div><div class="flow-sub">product_id + size</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box dark-box"><div class="flow-step">Form POST</div><div class="flow-title">cart.php</div><div class="flow-sub">Standard HTML form</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box"><div class="flow-step">Session</div><div class="flow-title">PHP + Stock</div><div class="flow-sub">Updates $_SESSION</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box dark-box"><div class="flow-step">Drawer</div><div class="flow-title">?cart_open=1</div><div class="flow-sub">js/cart.js opens bag</div></div>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3><code>js/cart.js</code></h3>
+        <p>Opens and closes the slide-out shopping bag drawer and auto-reopens it whenever the URL contains <code>?cart_open=1</code>. All bag adds, quantity updates, and removals run cleanly in <code>cart.php</code>.</p>
+      </div>
+      <div class="card cream">
+        <h3 class="sans-title"><code>js/main.js</code></h3>
+        <p>Handles local search filtering, hero slider, mobile menu drawer, product gallery switcher, bottle-size price/input sync, notes accordion, star rating picker, and newsletter email check.</p>
+      </div>
+      <div class="card burgundy">
+        <h3><code>js/validation.js</code></h3>
+        <p>Validates required fields, emails, Pakistani mobile numbers, simulated card inputs, and password matching; powers the password eye-toggle and highlights the selected checkout payment card.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@zainababbas540 &middot; 2604273</span><span>Slide 12</span></div>
+</section>
+
+<!-- SLIDE 13: ZAINAB — CODE PROOF (UPDATED TO NO-API CODE) -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">04</span><span class="member-label">Ms. Zainab Abbas &middot; JavaScript Developer</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Code Proof &amp; Explanation</div>
+    <h2 class="slide-title">Simplified Local Search &amp; Cart Drawer</h2>
+    <div class="gold-rule"></div>
+    <div class="grid-2-code">
+      <div class="code-panel">
+        <div class="code-header"><span>js/main.js &amp; js/cart.js</span><span>No API &middot; Plain JS</span></div>
+<pre><span class="cm">// js/main.js — Local product search (no api.php)</span>
+var allProducts = window.PARFUMANTO_PRODUCTS || [];
+var matches = [];
+for (var p = 0; p &lt; allProducts.length; p++) {
+    var item = allProducts[p];
+    var text = (item.name + ' ' + item.brand + ' ' +
+                item.notes + ' ' + item.fragrance_type).toLowerCase();
+    if (text.indexOf(query) !== -1) {
+        matches.push(item);
+        if (matches.length === 6) break;
+    }
+}
+
+<span class="cm">// js/cart.js — Auto-open drawer after cart.php POST</span>
+if (window.location.search.indexOf('cart_open=1') !== -1) {
+    openCartDrawer();
+}</pre>
+      </div>
+      <div class="card">
+        <h3>Why Remove <code>api.php</code>?</h3>
+        <ul>
+          <li><strong>Easier to Understand:</strong> Simple <code>for</code> loops and standard HTML <code>&lt;form&gt;</code> submissions replace async <code>fetch()</code> &amp; JSON plumbing.</li>
+          <li><strong>Fewer Moving Parts:</strong> One less endpoint to maintain; Wishlist, Cart, and Newsletter submit directly to PHP.</li>
+          <li><strong>Server-Verified:</strong> Price, stock, and user login are always checked on the server in <code>cart.php</code> and <code>wishlist.php</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@zainababbas540 &middot; 2604273</span><span>Slide 13</span></div>
+</section>
+
+<!-- SLIDE 14: SHAHZAR — CLIENT-SERVER -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">05</span><span class="member-label">Shahzar Ali &middot; Back-end Developer (PHP)</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Server-Side Architecture</div>
+    <h2 class="slide-title">Client–Server Flow &amp; Sessions</h2>
+    <div class="gold-rule"></div>
+    <div class="flow-row-3">
+      <div class="flow-box"><div class="flow-step">Client</div><div class="flow-title">Browser</div><div class="flow-sub">HTML / CSS / JS</div></div>
+      <div class="flow-arrow">&harr;</div>
+      <div class="flow-box dark-box"><div class="flow-step">Server</div><div class="flow-title">Apache + PHP</div><div class="flow-sub">Forms, sessions &amp; validation</div></div>
+      <div class="flow-arrow">&harr;</div>
+      <div class="flow-box"><div class="flow-step">Database</div><div class="flow-title">MySQL</div><div class="flow-sub">group6_store</div></div>
+    </div>
+    <div class="grid-2" style="align-items:start;">
+      <div class="card">
+        <h3>Authentication Lifecycle</h3>
+        <ul>
+          <li><strong>Register:</strong> Hashes password via <code>password_hash()</code></li>
+          <li><strong>Login:</strong> Verifies hash, sets <code>user_id</code>, <code>role</code> &amp; <code>password_version</code></li>
+          <li><strong>Recovery &amp; Logout:</strong> One-time hashed recovery code; clean session clear</li>
+        </ul>
+      </div>
+      <div class="card cream">
+        <h3 class="sans-title">Route &amp; Redirect Protection</h3>
+        <ul>
+          <li><code>require_login()</code> guards checkout, orders &amp; wishlist</li>
+          <li><code>require_admin()</code> blocks non-admin access to <code>/admin/*</code></li>
+          <li><code>safe_return_url()</code> keeps form redirects inside this project</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@shahzarali76221 &middot; 2605254</span><span>Slide 14</span></div>
+</section>
+
+<!-- SLIDE 15: ORDER PIPELINE -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">05</span><span class="member-label">Shahzar Ali &middot; Back-end Developer (PHP)</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Order Pipeline</div>
+    <h2 class="slide-title">From Shopping Bag to Confirmed Order</h2>
+    <div class="gold-rule"></div>
+    <div class="flow-row">
+      <div class="flow-box"><div class="flow-step">1</div><div class="flow-title">Auth Guard</div><div class="flow-sub">Must be signed in</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box"><div class="flow-step">2</div><div class="flow-title">Recalculate</div><div class="flow-sub">DB price &times; qty</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box dark-box"><div class="flow-step">3</div><div class="flow-title">Transaction</div><div class="flow-sub">Order + stock + payment</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box"><div class="flow-step">4</div><div class="flow-title">Confirmation</div><div class="flow-sub">Clear bag &amp; track</div></div>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Cash on Delivery</h3>
+        <p>Creates order with <strong>Pending</strong> payment status and records the initial <em>Order placed</em> tracking milestone.</p>
+      </div>
+      <div class="card cream">
+        <h3 class="sans-title">Bank Transfer</h3>
+        <p>Validates uploaded receipt image MIME type &amp; size via <code>fileinfo</code>; sets status to <strong>Pending Verification</strong>.</p>
+      </div>
+      <div class="card burgundy">
+        <h3>Simulated Card</h3>
+        <p>Academic demo UI only; validates formatting client-side and <strong>never</strong> stores card numbers or CVVs in MySQL.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@shahzarali76221 &middot; 2605254</span><span>Slide 15</span></div>
+</section>
+
+<!-- SLIDE 16: SECURE LOGIN CODE PROOF -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">05</span><span class="member-label">Shahzar Ali &middot; Back-end Developer (PHP)</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Code Proof &amp; Explanation</div>
+    <h2 class="slide-title">Secure Session Login (<code>login.php</code>)</h2>
+    <div class="gold-rule"></div>
+    <div class="grid-2-code">
+      <div class="code-panel">
+        <div class="code-header"><span>login.php</span><span>Prepared Statement + Password Verify</span></div>
+<pre>$stmt = $pdo->prepare(
+    'SELECT user_id, name, email, password, role
+     FROM users WHERE email = ?'
+);
+$stmt->execute([$email]);
+$user = $stmt->fetch();
+
+if ($user &amp;&amp; password_verify($password, $user['password'])) {
+    session_regenerate_id(true);
+    $_SESSION['user_id']          = (int)$user['user_id'];
+    $_SESSION['user_role']        = $user['role'];
+    $_SESSION['password_version'] = hash('sha256', $user['password']);
+}</pre>
+      </div>
+      <div class="card">
+        <h3>Security Highlights</h3>
+        <ul>
+          <li><strong>No Plaintext Passwords:</strong> Uses bcrypt via <code>password_verify()</code>.</li>
+          <li><strong>Session Fixation Guard:</strong> <code>session_regenerate_id(true)</code> issues a fresh session ID on sign-in.</li>
+          <li><strong>Atomic Checkout &amp; Cancel:</strong> <code>$pdo-&gt;beginTransaction()</code> keeps orders and stock strictly in sync.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@shahzarali76221 &middot; 2605254</span><span>Slide 16</span></div>
+</section>
+
+<!-- SLIDE 17: ATHAR — DATABASE SCHEMA (FIXED 13 TABLES) -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">06</span><span class="member-label">Athar Imran &middot; Database Administrator</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Database Design</div>
+    <h2 class="slide-title">Relational Schema &amp; Key Structure</h2>
+    <div class="gold-rule"></div>
+    <div class="flow-row">
+      <div class="flow-box"><div class="flow-step">1 : M</div><div class="flow-title">users</div><div class="flow-sub">PK user_id &middot; role</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box dark-box"><div class="flow-step">1 : M</div><div class="flow-title">orders</div><div class="flow-sub">PK order_id &middot; FK user_id</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box"><div class="flow-step">M : 1</div><div class="flow-title">order_items</div><div class="flow-sub">FK order_id &middot; FK product_id</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-box dark-box"><div class="flow-step">M : 1</div><div class="flow-title">products</div><div class="flow-sub">PK product_id &middot; FK category_id</div></div>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <h3>13 Tables</h3>
+        <p>12 core store tables (users, categories, products, orders, items, tracking, payments, wishlist, reviews, posts, messages, newsletter) + <code>password_recovery</code>.</p>
+      </div>
+      <div class="card cream">
+        <h3 class="sans-title">Keys &amp; InnoDB</h3>
+        <p>Primary &amp; foreign keys enforce referential integrity across orders, items, categories, and recovery codes.</p>
+      </div>
+      <div class="card">
+        <h3>Data Types</h3>
+        <p><code>DECIMAL(10,2)</code> for exact currency, <code>INT</code> for stock, <code>CHAR(64)</code> for hashed recovery codes, <code>DATETIME</code> for timestamps.</p>
+      </div>
+      <div class="card cream">
+        <h3 class="sans-title">Sample Data</h3>
+        <p>12 luxury perfumes (incl. updated Amber No. 6 image), 3 categories, 6 journal posts &amp; 3 sample accounts.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@atharimran728 &middot; 2604277</span><span>Slide 17</span></div>
+</section>
+
+<!-- SLIDE 18: ADMIN CRUD -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">06</span><span class="member-label">Athar Imran &middot; Database Administrator</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Database Administration</div>
+    <h2 class="slide-title">Admin Panel CRUD &amp; Stock Integrity</h2>
+    <div class="gold-rule"></div>
+    <div class="grid-2-wide" style="align-items:start;">
+      <table class="slide-table">
+        <thead><tr><th>Operation</th><th>SQL</th><th>Admin Action</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Create</strong></td><td><code>INSERT</code></td><td>Add new perfume or category</td></tr>
+          <tr><td><strong>Read</strong></td><td><code>SELECT</code></td><td>View dashboard metrics &amp; orders</td></tr>
+          <tr><td><strong>Update</strong></td><td><code>UPDATE</code></td><td>Edit price, stock &amp; order status</td></tr>
+          <tr><td><strong>Delete</strong></td><td><code>DELETE</code></td><td>Remove unreferenced products</td></tr>
+        </tbody>
+      </table>
+      <div class="card cream">
+        <h3 class="sans-title">Real-Time Inventory Guard</h3>
+        <ul>
+          <li>Checkout deducts stock atomically only when <code>stock &gt;= quantity</code>.</li>
+          <li>Cancelling an unshipped order restores stock in one transaction.</li>
+          <li><code>database.sql</code> &amp; <code>er_diagram.md</code> document all 13 tables.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@atharimran728 &middot; 2604277</span><span>Slide 18</span></div>
+</section>
+
+<!-- SLIDE 19: PRODUCTS TABLE SQL -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">06</span><span class="member-label">Athar Imran &middot; Database Administrator</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Code Proof &amp; Explanation</div>
+    <h2 class="slide-title">Products Table &amp; Foreign Key Constraint</h2>
+    <div class="gold-rule"></div>
+    <div class="grid-2-code">
+      <div class="code-panel">
+        <div class="code-header"><span>database.sql</span><span>InnoDB Table Definition</span></div>
+<pre>CREATE TABLE `group6_store`.`products` (
+  `product_id`  INT NOT NULL AUTO_INCREMENT,
+  `name`        VARCHAR(150) NOT NULL,
+  `price`       DECIMAL(10,2) NOT NULL,
+  `stock`       INT NOT NULL DEFAULT 0,
+  `category_id` INT NOT NULL,
+  PRIMARY KEY (`product_id`),
+  CONSTRAINT `fk_products_category`
+    FOREIGN KEY (`category_id`)
+    REFERENCES `group6_store`.`categories` (`category_id`)
+    ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB;</pre>
+      </div>
+      <div class="card">
+        <h3>Why This Schema Works</h3>
+        <ul>
+          <li><strong><code>DECIMAL(10,2)</code>:</strong> Prevents floating-point rounding bugs on currency.</li>
+          <li><strong><code>ON DELETE RESTRICT</code>:</strong> Stops accidental deletion of a category that still has perfumes.</li>
+          <li><strong><code>AUTO_INCREMENT</code>:</strong> Automatically assigns unique IDs to every new record.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@atharimran728 &middot; 2604277</span><span>Slide 19</span></div>
+</section>
+
+<!-- SLIDE 20: PIRAH — JOURNAL -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">07</span><span class="member-label">Ms. Pirah Qureshi &middot; Content &amp; QA Lead</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Dynamic Editorial Content</div>
+    <h2 class="slide-title">Database-Driven Journal &amp; Articles</h2>
+    <div class="gold-rule"></div>
+    <div class="grid-2-wide">
+      <div class="shot-card">
+        <img src="assets/journal.png" alt="PARFUMANTO Journal showing 6 clean fragrance essays" style="height:400px;object-fit:cover;object-position:top;">
+        <div class="shot-caption">journal.php — 6 fragrance essays loaded cleanly from MySQL (UTF-8 fixed)</div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <h3>One Template, Many Articles</h3>
+          <p><code>journal.php</code> fetches all rows from the <code>posts</code> table and loops to render cards; clicking any card opens <code>post.php?id=...</code>.</p>
+        </div>
+        <div class="card cream">
+          <h3 class="sans-title">Content &amp; Visual QA</h3>
+          <p>Curated 6 editorial essays, 12 perfume descriptions with Top/Heart/Base notes, and replaced the mismatched product #2 photo with a matching studio packshot.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@qureshipirah61-rgb &middot; 2604307</span><span>Slide 20</span></div>
+</section>
+
+<!-- SLIDE 21: TESTING & VERIFICATION (UPDATED) -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">07</span><span class="member-label">Ms. Pirah Qureshi &middot; Content &amp; QA Lead</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Quality Assurance</div>
+    <h2 class="slide-title">Site-Wide Testing &amp; Verification</h2>
+    <div class="gold-rule"></div>
+    <table class="slide-table">
+      <thead><tr><th>Test Case</th><th>Input / Action</th><th>Expected &amp; Observed Result</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>PHP &amp; JS Syntax</strong></td><td><code>php -l</code> (34 files) &amp; <code>node --check</code> (3 files)</td><td>0 syntax errors across entire codebase</td><td><span class="pass-pill">&#10003; PASS</span></td></tr>
+        <tr><td><strong>Database &amp; Assets</strong></td><td>Check <code>group6_store</code> &amp; 12 product image URLs</td><td>13 tables verified; all 12 images HTTP 200 (new Amber No. 6)</td><td><span class="pass-pill">&#10003; PASS</span></td></tr>
+        <tr><td><strong>No-API Removal</strong></td><td>Request <code>/api.php</code> &amp; inspect HTML/JS</td><td><code>api.php</code> returns 404; zero <code>fetch()</code> calls remain</td><td><span class="pass-pill">&#10003; PASS</span></td></tr>
+        <tr><td><strong>Shopping Bag Forms</strong></td><td>Add (qty 2), update (qty 1), remove via <code>cart.php</code></td><td>Redirects with <code>?cart_open=1</code>; count updates 0 &rarr; 2 &rarr; 1 &rarr; 0</td><td><span class="pass-pill">&#10003; PASS</span></td></tr>
+        <tr><td><strong>Wishlist &amp; Auth Guard</strong></td><td>Guest hit <code>wishlist.php</code>; customer toggle product #4</td><td>Guest redirected (302) to login; signed-in add &amp; remove succeed</td><td><span class="pass-pill">&#10003; PASS</span></td></tr>
+        <tr><td><strong>Newsletter &amp; Admin</strong></td><td>Subscribe + duplicate email; load 6 admin pages</td><td>Saved &amp; duplicate handled; all 6 admin pages HTTP 200 clean</td><td><span class="pass-pill">&#10003; PASS</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer"><span>@qureshipirah61-rgb &middot; 2604307</span><span>Slide 21</span></div>
+</section>
+
+<!-- SLIDE 22: JOURNAL CODE PROOF -->
+<section class="slide">
+  <div class="slide-topbar">
+    <div class="topbar-left"><span class="member-badge">07</span><span class="member-label">Ms. Pirah Qureshi &middot; Content &amp; QA Lead</span></div>
+    <div class="topbar-brand">PARFUMANTO</div>
+  </div>
+  <div class="slide-body">
+    <div class="eyebrow">Code Proof &amp; Explanation</div>
+    <h2 class="slide-title">Rendering Posts from MySQL (<code>journal.php</code>)</h2>
+    <div class="gold-rule"></div>
+    <div class="grid-2-code">
+      <div class="code-panel">
+        <div class="code-header"><span>journal.php</span><span>Dynamic Loop from Posts Table</span></div>
+<pre>$posts = $pdo->query(
+    'SELECT * FROM posts ORDER BY post_date DESC, post_id DESC'
+)->fetchAll();
+
+foreach ($posts as $post):
+    $url = BASE_URL . '/post.php?id=' . (int)$post['post_id'];
+    <span class="cm">// Renders article card with escaped title, date &amp; excerpt</span>
+endforeach;</pre>
+      </div>
+      <div class="card">
+        <h3>Why Database-Driven?</h3>
+        <ul>
+          <li><strong>No Hard-Coding:</strong> Adding a new post in <code>admin/posts.php</code> updates <code>journal.php</code> immediately.</li>
+          <li><strong>Consistent Cards:</strong> Every article uses the exact same card layout and styling.</li>
+          <li><strong>XSS Safe:</strong> All text passes through <code>e()</code> before display.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>@qureshipirah61-rgb &middot; 2604307</span><span>Slide 22</span></div>
+</section>
+
+<!-- SLIDE 23: THANK YOU -->
+<section class="slide dark">
+  <div class="cover-main">
+    <div>
+      <div class="cover-eyebrow">Group 6 &middot; Final Outcome</div>
+      <h1 class="cover-title" style="font-size:66px;letter-spacing:0.04em;">Thank You</h1>
+      <div class="cover-subtitle" style="font-size:30px;">Your Questions Are Welcome</div>
+      <div class="gold-rule" style="margin:18px 0 26px;"></div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:14px;font-size:15.5px;color:rgba(247,241,232,0.88);">
+        <li>&mdash;&nbsp;&nbsp;Cohesive luxury storefront with matching studio bottle photography</li>
+        <li>&mdash;&nbsp;&nbsp;Simple, readable JavaScript + standard PHP forms (zero API required)</li>
+        <li>&mdash;&nbsp;&nbsp;Secure PHP sessions, PDO prepared statements &amp; 13-table MySQL DB</li>
+        <li>&mdash;&nbsp;&nbsp;All 34 PHP files, 3 JS files &amp; key user flows verified on XAMPP</li>
+      </ul>
+    </div>
+    <div class="cover-frame">
+      <img src="assets/split-flower.jpg" alt="Ivory floral bloom on deep burgundy silk">
+    </div>
+  </div>
+  <div class="slide-footer"><span>PARFUMANTO &middot; ICT Group 6 &middot; Air University</span><span>Slide 23</span></div>
+</section>
+
+</div>
+
+<div class="nav-hint" id="navHint">
+  <span id="slideCounter">1 / 23</span>
+  <button type="button" onclick="go(-1)">&larr; Prev</button>
+  <button type="button" onclick="go(1)">Next &rarr;</button>
+  <button type="button" onclick="window.print()">PDF</button>
+</div>
+
+<script>
+  var slides = document.querySelectorAll('.slide');
+  var counter = document.getElementById('slideCounter');
+  var current = 0;
+
+  function show(idx) {
+    current = Math.max(0, Math.min(slides.length - 1, idx));
+    slides[current].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    counter.textContent = (current + 1) + ' / ' + slides.length;
+  }
+  function go(delta) { show(current + delta); }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+      e.preventDefault();
+      go(1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      go(-1);
+    }
+  });
+</script>
+</body>
+</html>

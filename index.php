@@ -180,7 +180,7 @@ $wishlist_ids = get_user_wishlist_ids($pdo);
                 <article class="product-card" data-reveal data-delay="<?php echo $delay; ?>">
                     <div class="product-card-media">
                         <a href="<?php echo BASE_URL; ?>/product.php?id=<?php echo $pid; ?>">
-                            <img src="<?php echo e(asset_url($product['image'])); ?>" alt="<?php echo e($product['name'] . ' by ' . $product['brand']); ?>" loading="lazy" decoding="async">
+                            <img src="<?php echo e(asset_url($product['image'])); ?>" alt="<?php echo e($product['name'] . ' by ' . $product['brand']); ?>">
                         </a>
                         <form action="<?php echo BASE_URL; ?>/wishlist.php" method="POST">
                             <input type="hidden" name="toggle_product_id" value="<?php echo $pid; ?>">
