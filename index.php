@@ -56,20 +56,20 @@ $wishlist_ids = get_user_wishlist_ids($pdo);
         </div>
 
         <div class="hero-media" aria-label="Featured fragrance gallery">
-            <div class="hero-slide is-active">
-                <img src="<?php echo BASE_URL; ?>/assets/images/hero-1.jpg" alt="Parfumanto signature amber flacon on champagne silk with white camellia">
+            <div class="hero-slide is-active" aria-hidden="false">
+                <img src="<?php echo BASE_URL; ?>/assets/images/hero-1.jpg" alt="Parfumanto signature amber flacon on champagne silk with white camellia" fetchpriority="high">
             </div>
-            <div class="hero-slide">
-                <img src="<?php echo BASE_URL; ?>/assets/images/hero-2.jpg" alt="Smoked amber perfume bottle on warm silk and travertine stone">
+            <div class="hero-slide" aria-hidden="true">
+                <img src="<?php echo BASE_URL; ?>/assets/images/hero-2.jpg" alt="Smoked amber perfume bottle on warm silk and travertine stone" decoding="async">
             </div>
-            <div class="hero-slide">
-                <img src="<?php echo BASE_URL; ?>/assets/images/split-flower.jpg" alt="Luminous white peony resting against deep burgundy silk">
+            <div class="hero-slide" aria-hidden="true">
+                <img src="<?php echo BASE_URL; ?>/assets/images/split-flower.jpg" alt="Luminous white peony resting against deep burgundy silk" decoding="async">
             </div>
 
-            <div class="hero-slider-dots" role="tablist" aria-label="Hero slides">
-                <button type="button" class="hero-dot is-active" aria-label="Slide 1"></button>
-                <button type="button" class="hero-dot" aria-label="Slide 2"></button>
-                <button type="button" class="hero-dot" aria-label="Slide 3"></button>
+            <div class="hero-slider-dots" role="group" aria-label="Hero slides">
+                <button type="button" class="hero-dot is-active" aria-label="Show slide 1" aria-pressed="true"></button>
+                <button type="button" class="hero-dot" aria-label="Show slide 2" aria-pressed="false"></button>
+                <button type="button" class="hero-dot" aria-label="Show slide 3" aria-pressed="false"></button>
             </div>
         </div>
     </div>
@@ -211,7 +211,7 @@ $wishlist_ids = get_user_wishlist_ids($pdo);
             <a href="<?php echo BASE_URL; ?>/about.php" class="btn btn-ivory">ABOUT US &rarr;</a>
         </div>
         <div class="split-media" data-reveal="image">
-            <img src="<?php echo BASE_URL; ?>/assets/images/split-flower.jpg" alt="Ivory floral bloom resting on deep burgundy silk">
+            <img src="<?php echo BASE_URL; ?>/assets/images/split-flower.jpg" alt="Ivory floral bloom resting on deep burgundy silk" loading="lazy" decoding="async">
         </div>
     </div>
 </section>
@@ -228,10 +228,10 @@ $wishlist_ids = get_user_wishlist_ids($pdo);
             </div>
             <div>
                 <form id="newsletterForm" class="newsletter-form" novalidate>
-                    <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" required>
+                    <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" aria-describedby="newsletterMessage" required>
                     <button type="submit" class="btn btn-burgundy">SUBSCRIBE</button>
                 </form>
-                <p id="newsletterMessage" style="margin-top:8px;font-size:0.82rem;"></p>
+                <p id="newsletterMessage" role="status" aria-live="polite" aria-atomic="true" style="margin-top:8px;font-size:0.82rem;"></p>
             </div>
         </div>
     </div>
