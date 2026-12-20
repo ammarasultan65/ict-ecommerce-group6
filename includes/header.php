@@ -112,13 +112,13 @@ $wishlist_count = count(get_user_wishlist_ids($pdo));
                         <a href="<?php echo BASE_URL; ?>/shop.php" class="nav-link <?php echo $active_nav === 'shop' ? 'active' : ''; ?>"<?php echo $active_nav === 'shop' ? ' aria-current="page"' : ''; ?>>
                             SHOP <span class="caret" aria-hidden="true">&#9662;</span>
                         </a>
-                        <div class="nav-dropdown" role="menu">
-                            <a href="<?php echo BASE_URL; ?>/shop.php" role="menuitem">All Fragrances</a>
-                            <a href="<?php echo BASE_URL; ?>/shop.php?category=1" role="menuitem">Women</a>
-                            <a href="<?php echo BASE_URL; ?>/shop.php?category=2" role="menuitem">Men</a>
-                            <a href="<?php echo BASE_URL; ?>/shop.php?category=3" role="menuitem">Unisex</a>
-                            <a href="<?php echo BASE_URL; ?>/wishlist.php" role="menuitem">My Wishlist</a>
-                            <a href="<?php echo BASE_URL; ?>/orders.php" role="menuitem">My Orders</a>
+                        <div class="nav-dropdown">
+                            <a href="<?php echo BASE_URL; ?>/shop.php">All Fragrances</a>
+                            <a href="<?php echo BASE_URL; ?>/shop.php?category=1">Women</a>
+                            <a href="<?php echo BASE_URL; ?>/shop.php?category=2">Men</a>
+                            <a href="<?php echo BASE_URL; ?>/shop.php?category=3">Unisex</a>
+                            <a href="<?php echo BASE_URL; ?>/wishlist.php">My Wishlist</a>
+                            <a href="<?php echo BASE_URL; ?>/orders.php">My Orders</a>
                         </div>
                     </li>
                     <li class="nav-item">
@@ -198,16 +198,16 @@ $wishlist_count = count(get_user_wishlist_ids($pdo));
             <button type="button" class="icon-close-btn" id="mobileMenuClose" aria-label="Close menu">&times;</button>
         </div>
         <nav class="mobile-drawer-links" aria-label="Mobile navigation">
-            <a href="<?php echo BASE_URL; ?>/index.php">Home</a>
-            <a href="<?php echo BASE_URL; ?>/shop.php">Shop All</a>
-            <a href="<?php echo BASE_URL; ?>/shop.php?category=1">Women</a>
-            <a href="<?php echo BASE_URL; ?>/shop.php?category=2">Men</a>
-            <a href="<?php echo BASE_URL; ?>/shop.php?category=3">Unisex</a>
-            <a href="<?php echo BASE_URL; ?>/about.php">About Us</a>
-            <a href="<?php echo BASE_URL; ?>/journal.php">Journal</a>
-            <a href="<?php echo BASE_URL; ?>/contact.php">Contact</a>
+            <a href="<?php echo BASE_URL; ?>/index.php"<?php echo $active_nav === 'home' ? ' aria-current="page"' : ''; ?>>Home</a>
+            <a href="<?php echo BASE_URL; ?>/shop.php"<?php echo $active_nav === 'shop' && !in_array($_GET['category'] ?? '', ['1', '2', '3'], true) ? ' aria-current="page"' : ''; ?>>Shop All</a>
+            <a href="<?php echo BASE_URL; ?>/shop.php?category=1"<?php echo $active_nav === 'shop' && ($_GET['category'] ?? '') === '1' ? ' aria-current="page"' : ''; ?>>Women</a>
+            <a href="<?php echo BASE_URL; ?>/shop.php?category=2"<?php echo $active_nav === 'shop' && ($_GET['category'] ?? '') === '2' ? ' aria-current="page"' : ''; ?>>Men</a>
+            <a href="<?php echo BASE_URL; ?>/shop.php?category=3"<?php echo $active_nav === 'shop' && ($_GET['category'] ?? '') === '3' ? ' aria-current="page"' : ''; ?>>Unisex</a>
+            <a href="<?php echo BASE_URL; ?>/about.php"<?php echo $active_nav === 'about' ? ' aria-current="page"' : ''; ?>>About Us</a>
+            <a href="<?php echo BASE_URL; ?>/journal.php"<?php echo $active_nav === 'journal' ? ' aria-current="page"' : ''; ?>>Journal</a>
+            <a href="<?php echo BASE_URL; ?>/contact.php"<?php echo $active_nav === 'contact' ? ' aria-current="page"' : ''; ?>>Contact</a>
             <a href="<?php echo BASE_URL; ?>/wishlist.php">Wishlist</a>
-            <a href="<?php echo BASE_URL; ?>/orders.php">My Orders</a>
+            <a href="<?php echo BASE_URL; ?>/orders.php"<?php echo $active_nav === 'orders' ? ' aria-current="page"' : ''; ?>>My Orders</a>
             <?php if (is_logged_in()): ?>
                 <a href="<?php echo BASE_URL; ?>/account.php">My Account</a>
                 <?php if (is_admin()): ?>
