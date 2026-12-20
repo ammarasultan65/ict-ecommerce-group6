@@ -241,14 +241,17 @@ $wishlist_ids = get_user_wishlist_ids($pdo);
                                     <a href="<?php echo BASE_URL; ?>/product.php?id=<?php echo $pid; ?>">
                                         <img src="<?php echo e(asset_url($product['image'])); ?>" alt="<?php echo e($product['name']); ?>" loading="lazy" decoding="async">
                                     </a>
-                                    <button type="button"
-                                            class="wishlist-heart-btn <?php echo $is_wished ? 'is-wishlisted' : ''; ?>"
-                                            data-product-id="<?php echo $pid; ?>"
-                                            aria-label="Toggle wishlist">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                            <path d="M12 20.5s-7.5-4.7-9.5-9.2C1 7.8 3.2 4.5 6.7 4.5c2 0 3.7 1.1 5.3 2.9 1.6-1.8 3.3-2.9 5.3-2.9 3.5 0 5.7 3.3 4.2 6.8-2 4.5-9.5 9.2-9.5 9.2z"/>
-                                        </svg>
-                                    </button>
+                                    <form action="<?php echo BASE_URL; ?>/wishlist.php" method="POST">
+                                        <input type="hidden" name="toggle_product_id" value="<?php echo $pid; ?>">
+                                        <input type="hidden" name="return_to" value="<?php echo e($current_url); ?>">
+                                        <button type="submit"
+                                                class="wishlist-heart-btn <?php echo $is_wished ? 'is-wishlisted' : ''; ?>"
+                                                aria-label="Toggle wishlist">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                <path d="M12 20.5s-7.5-4.7-9.5-9.2C1 7.8 3.2 4.5 6.7 4.5c2 0 3.7 1.1 5.3 2.9 1.6-1.8 3.3-2.9 5.3-2.9 3.5 0 5.7 3.3 4.2 6.8-2 4.5-9.5 9.2-9.5 9.2z"/>
+                                            </svg>
+                                        </button>
+                                    </form>
                                 </div>
 
                                 <div class="product-card-body">
@@ -267,12 +270,16 @@ $wishlist_ids = get_user_wishlist_ids($pdo);
 
                                     <div class="product-card-actions">
                                         <?php if ((int)$product['stock'] > 0): ?>
-                                            <button type="button"
-                                                    class="btn btn-outline btn-block add-to-cart-btn"
-                                                    data-product-id="<?php echo $pid; ?>"
-                                                    data-size="50ml">
-                                                ADD TO CART
-                                            </button>
+                                            <form action="<?php echo BASE_URL; ?>/cart.php" method="POST">
+                                                <input type="hidden" name="cart_action" value="add">
+                                                <input type="hidden" name="product_id" value="<?php echo $pid; ?>">
+                                                <input type="hidden" name="size" value="50ml">
+                                                <input type="hidden" name="return_to" value="<?php echo e($current_url); ?>">
+                                                <input type="hidden" name="open_bag" value="1">
+                                                <button type="submit" class="btn btn-outline btn-block">
+                                                    ADD TO CART
+                                                </button>
+                                            </form>
                                         <?php else: ?>
                                             <button type="button" class="btn btn-outline btn-block" disabled style="opacity:0.5;cursor:not-allowed;">
                                                 OUT OF STOCK

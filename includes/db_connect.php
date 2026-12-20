@@ -31,13 +31,8 @@ function database_setup_error(string $message): void {
     http_response_code(503);
     header('Cache-Control: no-store');
     header('Retry-After: 60');
-    if (basename($_SERVER['SCRIPT_NAME'] ?? '') === 'api.php') {
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['success' => false, 'message' => $message]);
-    } else {
-        header('Content-Type: text/plain; charset=utf-8');
-        echo "PARFUMANTO database setup\n\n" . $message;
-    }
+    header('Content-Type: text/plain; charset=utf-8');
+    echo "PARFUMANTO database setup\n\n" . $message;
     exit;
 }
 

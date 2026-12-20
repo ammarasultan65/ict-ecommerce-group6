@@ -111,7 +111,7 @@ flowchart LR
     Web <--> Session["PHP session: sign-in and shopping bag"]
 ```
 
-- **Browse.** When Shop opens, PHP reads products and categories through PDO and renders HTML. The live search overlay calls [`api.php`](api.php) with `fetch()` and displays the JSON results. Newsletter signup and wishlist controls also call this local API.
+- **Browse.** When Shop opens, PHP reads products and categories through PDO and renders HTML. The live search overlay filters the loaded product list in JavaScript, and submitting the search form opens `shop.php`. Newsletter signup and wishlist controls submit standard PHP forms directly to `index.php` and `wishlist.php`.
 - **Build a bag.** JavaScript sends add, update and remove requests to PHP. The bag is stored in the session, so the full Bag page and drawer use the same selection.
 - **Place an order.** PHP verifies the session, validates the form and recalculates prices and stock on the server. A database transaction saves the order, items, payment and initial tracking event and reduces stock.
 - **Manage it.** Admin pages check the signed-in role before changing catalog or order data. Product edits appear on the next Shop load. Cancelling an eligible order updates its status and restores stock in a transaction.
@@ -176,7 +176,6 @@ ict-ecommerce-group6/
 ├── privacy.php
 ├── terms.php
 ├── 404.php
-├── api.php                        JSON actions for browser requests
 ├── admin/
 │   ├── auth_check.php
 │   ├── dashboard.php

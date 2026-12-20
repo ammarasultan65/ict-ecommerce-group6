@@ -10,6 +10,31 @@
  *  - Cream Newsletter subscription strip
  */
 
+require_once __DIR__ . '/includes/db_connect.php';
+require_once __DIR__ . '/includes/functions.php';
+
+// Handle newsletter subscription form (no API needed)
+$newsletter_msg = '';
+$newsletter_ok  = false;
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['newsletter_email'])) {
+    $email = trim($_POST['newsletter_email']);
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $newsletter_msg = 'Please enter a valid email address.';
+    } else {
+        $check = $pdo->prepare('SELECT subscriber_id FROM newsletter WHERE email = ?');
+        $check->execute([$email]);
+        if ($check->fetch()) {
+            $newsletter_ok  = true;
+            $newsletter_msg = 'You are already on our private list.';
+        } else {
+            $ins = $pdo->prepare('INSERT INTO newsletter (email) VALUES (?)');
+            $ins->execute([$email]);
+            $newsletter_ok  = true;
+            $newsletter_msg = 'Thank you. You are subscribed to Parfumanto updates.';
+        }
+    }
+}
+
 $page_title = 'Home';
 $active_nav = 'home';
 require_once __DIR__ . '/includes/header.php';
@@ -157,14 +182,17 @@ $wishlist_ids = get_user_wishlist_ids($pdo);
                         <a href="<?php echo BASE_URL; ?>/product.php?id=<?php echo $pid; ?>">
                             <img src="<?php echo e(asset_url($product['image'])); ?>" alt="<?php echo e($product['name'] . ' by ' . $product['brand']); ?>" loading="lazy" decoding="async">
                         </a>
-                        <button type="button"
-                                class="wishlist-heart-btn <?php echo $is_wished ? 'is-wishlisted' : ''; ?>"
-                                data-product-id="<?php echo $pid; ?>"
-                                aria-label="Save <?php echo e($product['name']); ?> to wishlist">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path d="M12 20.5s-7.5-4.7-9.5-9.2C1 7.8 3.2 4.5 6.7 4.5c2 0 3.7 1.1 5.3 2.9 1.6-1.8 3.3-2.9 5.3-2.9 3.5 0 5.7 3.3 4.2 6.8-2 4.5-9.5 9.2-9.5 9.2z"/>
-                            </svg>
-                        </button>
+                        <form action="<?php echo BASE_URL; ?>/wishlist.php" method="POST">
+                            <input type="hidden" name="toggle_product_id" value="<?php echo $pid; ?>">
+                            <input type="hidden" name="return_to" value="<?php echo e($current_url); ?>">
+                            <button type="submit"
+                                    class="wishlist-heart-btn <?php echo $is_wished ? 'is-wishlisted' : ''; ?>"
+                                    aria-label="Save <?php echo e($product['name']); ?> to wishlist">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M12 20.5s-7.5-4.7-9.5-9.2C1 7.8 3.2 4.5 6.7 4.5c2 0 3.7 1.1 5.3 2.9 1.6-1.8 3.3-2.9 5.3-2.9 3.5 0 5.7 3.3 4.2 6.8-2 4.5-9.5 9.2-9.5 9.2z"/>
+                                </svg>
+                            </button>
+                        </form>
                     </div>
 
                     <div class="product-card-body">
@@ -182,12 +210,16 @@ $wishlist_ids = get_user_wishlist_ids($pdo);
                         <div class="product-card-price"><?php echo format_price($product['price']); ?></div>
 
                         <div class="product-card-actions">
-                            <button type="button"
-                                    class="btn btn-outline btn-block add-to-cart-btn"
-                                    data-product-id="<?php echo $pid; ?>"
-                                    data-size="50ml">
-                                ADD TO CART
-                            </button>
+                            <form action="<?php echo BASE_URL; ?>/cart.php" method="POST">
+                                <input type="hidden" name="cart_action" value="add">
+                                <input type="hidden" name="product_id" value="<?php echo $pid; ?>">
+                                <input type="hidden" name="size" value="50ml">
+                                <input type="hidden" name="return_to" value="<?php echo e($current_url); ?>">
+                                <input type="hidden" name="open_bag" value="1">
+                                <button type="submit" class="btn btn-outline btn-block">
+                                    ADD TO CART
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </article>
@@ -227,11 +259,13 @@ $wishlist_ids = get_user_wishlist_ids($pdo);
                 <h3>Be the first to know about new arrivals and exclusive offers.</h3>
             </div>
             <div>
-                <form id="newsletterForm" class="newsletter-form" novalidate>
-                    <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" aria-describedby="newsletterMessage" required>
+                <form id="newsletterForm" action="<?php echo BASE_URL; ?>/index.php#newsletterForm" method="POST" class="newsletter-form" novalidate>
+                    <input type="email" name="newsletter_email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" aria-describedby="newsletterMessage" required>
                     <button type="submit" class="btn btn-burgundy">SUBSCRIBE</button>
                 </form>
-                <p id="newsletterMessage" role="status" aria-live="polite" aria-atomic="true" style="margin-top:8px;font-size:0.82rem;"></p>
+                <p id="newsletterMessage" role="status" aria-live="polite" aria-atomic="true" style="margin-top:8px;font-size:0.82rem;color:<?php echo $newsletter_ok ? '#294534' : '#8f1d2c'; ?>;">
+                    <?php echo e($newsletter_msg); ?>
+                </p>
             </div>
         </div>
     </div>

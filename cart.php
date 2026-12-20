@@ -11,11 +11,14 @@ require_once __DIR__ . '/includes/functions.php';
 
 // Handle server-side add, quantity update (+/-), or removal BEFORE including header.php
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $action = $_POST['cart_action'] ?? '';
-    $key    = $_POST['item_key'] ?? '';
+    $action    = $_POST['cart_action'] ?? '';
+    $key       = $_POST['item_key'] ?? '';
+    $return_to = $_POST['return_to'] ?? '';
+    $open_bag  = !empty($_POST['open_bag']);
 
     if ($action === 'add') {
         $product_id = (int)($_POST['product_id'] ?? 0);
+        $quantity   = max(1, (int)($_POST['quantity'] ?? 1));
         $size       = $_POST['size'] ?? '50ml';
         if (!in_array($size, ['30ml', '50ml', '100ml'], true)) {
             $size = '50ml';
@@ -31,9 +34,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             $add_key    = $product_id . '_' . $size;
             $unit_price = calculate_size_price($product['price'], $size);
+            $add_qty    = min((int)$product['stock'], $quantity);
 
             if (isset($_SESSION['cart'][$add_key])) {
-                $_SESSION['cart'][$add_key]['quantity'] = min((int)$product['stock'], $_SESSION['cart'][$add_key]['quantity'] + 1);
+                $_SESSION['cart'][$add_key]['quantity'] = min((int)$product['stock'], $_SESSION['cart'][$add_key]['quantity'] + $add_qty);
             } else {
                 $_SESSION['cart'][$add_key] = [
                     'key'        => $add_key,
@@ -42,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'brand'      => $product['brand'],
                     'size'       => $size,
                     'price'      => $unit_price,
-                    'quantity'   => 1,
+                    'quantity'   => $add_qty,
                     'image_url'  => asset_url($product['image']),
                 ];
             }
@@ -62,7 +66,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         set_flash('info', 'Item removed from your shopping bag.');
     }
 
-    header('Location: ' . BASE_URL . '/cart.php');
+    $redirect_url = $return_to !== '' ? safe_return_url($return_to, '/cart.php') : (BASE_URL . '/cart.php');
+    if ($open_bag && strpos($redirect_url, 'cart_open=1') === false) {
+        $redirect_url .= (strpos($redirect_url, '?') === false ? '?' : '&') . 'cart_open=1';
+    }
+    header('Location: ' . $redirect_url);
     exit;
 }
 

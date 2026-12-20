@@ -1,10 +1,11 @@
 /**
- * PARFUMANTO client-side form validation.
- * Handles inline field errors, Pakistani mobile numbers, password toggles,
- * payment-card formatting, and conditional checkout fields.
+ * PARFUMANTO Client-Side Form Validation (js/validation.js)
+ * Handles password show/hide toggle, input formatting, and basic form checks.
  */
 
 document.addEventListener('DOMContentLoaded', function () {
+
+    // Helper: show or clear an error message below a form field
     function setFieldError(input, message) {
         var group = input.closest('.form-group') || input.parentElement;
         if (!group) return;
@@ -14,7 +15,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (message) {
             input.style.borderColor = '#8f1d2c';
-
             var error = document.createElement('div');
             error.className = 'field-error';
             error.textContent = message;
@@ -24,176 +24,126 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    function isValidEmail(email) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    }
+    // 1. Show / Hide Password toggle button
+    document.querySelectorAll('.password-toggle-btn').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var wrapper = button.closest('.password-field-wrap');
+            if (!wrapper) return;
+            var input = wrapper.querySelector('input');
+            if (!input) return;
 
-    // Show or hide password fields.
-    document.addEventListener('click', function (event) {
-        var button = event.target.closest('.password-toggle-btn');
-        if (!button) return;
+            var showPassword = (input.type === 'password');
+            input.type = showPassword ? 'text' : 'password';
+            button.setAttribute('aria-pressed', showPassword ? 'true' : 'false');
+            button.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
 
-        var wrapper = button.closest('.password-field-wrap');
-        if (!wrapper) return;
-
-        var input = wrapper.querySelector('input');
-        if (!input) return;
-
-        var willShow = input.type === 'password';
-        input.type = willShow ? 'text' : 'password';
-        button.setAttribute('aria-pressed', willShow ? 'true' : 'false');
-        button.setAttribute(
-            'aria-label',
-            willShow ? 'Hide password' : 'Show password'
-        );
-
-        var eye = button.querySelector('.icon-eye');
-        var eyeOff = button.querySelector('.icon-eye-off');
-
-        if (eye && eyeOff) {
-            eye.style.display = willShow ? 'none' : 'block';
-            eyeOff.style.display = willShow ? 'block' : 'none';
-        } else {
-            button.textContent = willShow ? 'Hide' : 'Show';
-        }
+            var eye    = button.querySelector('.icon-eye');
+            var eyeOff = button.querySelector('.icon-eye-off');
+            if (eye && eyeOff) {
+                eye.style.display    = showPassword ? 'none' : 'block';
+                eyeOff.style.display = showPassword ? 'block' : 'none';
+            } else {
+                button.textContent = showPassword ? 'Hide' : 'Show';
+            }
+        });
     });
 
-    // While typing, keep only digits and an optional leading plus sign.
-    // The exact Pakistani mobile format is checked when the form is submitted.
+    // 2. Keep phone, card number, expiry, and CVV inputs clean while typing
     document.addEventListener('input', function (event) {
-        var phone = event.target.closest('[data-phone="true"]');
+        var target = event.target;
 
-        if (phone) {
-            var value = phone.value;
-            var hasLeadingPlus = value.charAt(0) === '+';
-            var digits = value.replace(/\D/g, '');
-
-            if (phone.hasAttribute('data-pk-mobile')) {
-                phone.value = hasLeadingPlus
-                    ? '+' + digits.slice(0, 12)
-                    : digits.slice(0, 11);
+        if (target.matches('[data-phone="true"]')) {
+            var hasPlus = target.value.charAt(0) === '+';
+            var digits  = target.value.replace(/\D/g, '');
+            if (target.hasAttribute('data-pk-mobile')) {
+                target.value = hasPlus ? '+' + digits.slice(0, 12) : digits.slice(0, 11);
             } else {
-                phone.value = hasLeadingPlus
-                    ? '+' + digits.slice(0, 15)
-                    : digits.slice(0, 15);
+                target.value = hasPlus ? '+' + digits.slice(0, 15) : digits.slice(0, 15);
             }
             return;
         }
 
-        var cardNumber = event.target.closest('[data-card-number="true"]');
-        if (cardNumber) {
-            var cardDigits = cardNumber.value.replace(/\D/g, '').slice(0, 16);
-            cardNumber.value = cardDigits.replace(/(.{4})/g, '$1 ').trim();
+        if (target.matches('[data-card-number="true"]')) {
+            var cardDigits = target.value.replace(/\D/g, '').slice(0, 16);
+            target.value = cardDigits.replace(/(.{4})/g, '$1 ').trim();
             return;
         }
 
-        var cardExpiry = event.target.closest('[data-card-expiry="true"]');
-        if (cardExpiry) {
-            var expiryDigits = cardExpiry.value.replace(/\D/g, '').slice(0, 4);
-            cardExpiry.value = expiryDigits.length > 2
-                ? expiryDigits.slice(0, 2) + '/' + expiryDigits.slice(2)
-                : expiryDigits;
+        if (target.matches('[data-card-expiry="true"]')) {
+            var expDigits = target.value.replace(/\D/g, '').slice(0, 4);
+            if (expDigits.length > 2) {
+                target.value = expDigits.slice(0, 2) + '/' + expDigits.slice(2);
+            } else {
+                target.value = expDigits;
+            }
             return;
         }
 
-        var cardCvv = event.target.closest('[data-card-cvv="true"]');
-        if (cardCvv) {
-            cardCvv.value = cardCvv.value.replace(/\D/g, '').slice(0, 4);
+        if (target.matches('[data-card-cvv="true"]')) {
+            target.value = target.value.replace(/\D/g, '').slice(0, 4);
         }
     });
 
+    // 3. Validate forms before submitting
     document.querySelectorAll('form[data-validate="true"]').forEach(function (form) {
         form.addEventListener('submit', function (event) {
             var valid = true;
             var firstInvalid = null;
 
+            function markInvalid(field, msg) {
+                setFieldError(field, msg);
+                valid = false;
+                if (!firstInvalid) firstInvalid = field;
+            }
+
+            // Required fields
             form.querySelectorAll('[data-required="true"]').forEach(function (field) {
                 if (field.offsetParent === null) {
                     setFieldError(field, '');
                     return;
                 }
-
                 var value = field.value.trim();
                 var label = field.getAttribute('data-label') || 'This field';
+                var minLen = parseInt(field.getAttribute('data-minlength') || '0', 10);
 
                 if (value === '') {
-                    setFieldError(field, label + ' is required.');
-                    valid = false;
-                    if (!firstInvalid) firstInvalid = field;
-                    return;
+                    markInvalid(field, label + ' is required.');
+                } else if (field.type === 'email' && (value.indexOf('@') === -1 || value.indexOf('.') === -1)) {
+                    markInvalid(field, 'Please enter a valid email address.');
+                } else if (minLen > 0 && value.length < minLen) {
+                    markInvalid(field, label + ' must be at least ' + minLen + ' characters.');
+                } else {
+                    setFieldError(field, '');
                 }
-
-                if (field.type === 'email' && !isValidEmail(value)) {
-                    setFieldError(field, 'Please enter a valid email address.');
-                    valid = false;
-                    if (!firstInvalid) firstInvalid = field;
-                    return;
-                }
-
-                var minimumLength = parseInt(
-                    field.getAttribute('data-minlength') || '0',
-                    10
-                );
-
-                if (minimumLength > 0 && value.length < minimumLength) {
-                    setFieldError(
-                        field,
-                        label + ' must be at least ' + minimumLength + ' characters.'
-                    );
-                    valid = false;
-                    if (!firstInvalid) firstInvalid = field;
-                    return;
-                }
-
-                setFieldError(field, '');
             });
 
+            // Phone number check
             form.querySelectorAll('[data-phone="true"]').forEach(function (phone) {
                 if (phone.offsetParent === null) return;
-
                 var value = phone.value.trim();
 
                 if (phone.hasAttribute('data-pk-mobile')) {
-                    var pakistanMobilePattern = /^(?:\+923[0-9]{9}|03[0-9]{9})$/;
-
+                    var pkPattern = /^(?:\+923[0-9]{9}|03[0-9]{9})$/;
                     if (value === '') {
-                        setFieldError(
-                            phone,
-                            'Phone number is required. Enter 03123456789 or +923123456789.'
-                        );
-                        valid = false;
-                        if (!firstInvalid) firstInvalid = phone;
-                    } else if (!pakistanMobilePattern.test(value)) {
-                        setFieldError(
-                            phone,
-                            'Enter exactly 03123456789 or +923123456789.'
-                        );
-                        valid = false;
-                        if (!firstInvalid) firstInvalid = phone;
+                        markInvalid(phone, 'Phone number is required. Enter 03123456789 or +923123456789.');
+                    } else if (!pkPattern.test(value)) {
+                        markInvalid(phone, 'Enter exactly 03123456789 or +923123456789.');
                     } else {
                         setFieldError(phone, '');
                     }
-
-                    return;
-                }
-
-                if (value !== '' && !/^\+?[0-9]{7,15}$/.test(value)) {
-                    setFieldError(phone, 'Enter a valid phone number.');
-                    valid = false;
-                    if (!firstInvalid) firstInvalid = phone;
+                } else if (value !== '' && !/^\+?[0-9]{7,15}$/.test(value)) {
+                    markInvalid(phone, 'Enter a valid phone number.');
                 } else {
                     setFieldError(phone, '');
                 }
             });
 
+            // Card fields check (only when visible)
             form.querySelectorAll('[data-card-number="true"]').forEach(function (field) {
                 if (field.offsetParent === null) return;
-
                 var digits = field.value.replace(/\D/g, '');
                 if (digits.length < 13 || digits.length > 16) {
-                    setFieldError(field, 'Enter a valid 13–16 digit card number.');
-                    valid = false;
-                    if (!firstInvalid) firstInvalid = field;
+                    markInvalid(field, 'Enter a valid 13–16 digit card number.');
                 } else {
                     setFieldError(field, '');
                 }
@@ -201,11 +151,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
             form.querySelectorAll('[data-card-expiry="true"]').forEach(function (field) {
                 if (field.offsetParent === null) return;
-
                 if (!/^(0[1-9]|1[0-2])\/[0-9]{2}$/.test(field.value.trim())) {
-                    setFieldError(field, 'Enter expiry date as MM/YY (for example, 09/28).');
-                    valid = false;
-                    if (!firstInvalid) firstInvalid = field;
+                    markInvalid(field, 'Enter expiry date as MM/YY (for example, 09/28).');
                 } else {
                     setFieldError(field, '');
                 }
@@ -213,27 +160,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
             form.querySelectorAll('[data-card-cvv="true"]').forEach(function (field) {
                 if (field.offsetParent === null) return;
-
                 if (!/^[0-9]{3,4}$/.test(field.value.trim())) {
-                    setFieldError(field, 'CVC / CVV must be 3 or 4 digits.');
-                    valid = false;
-                    if (!firstInvalid) firstInvalid = field;
+                    markInvalid(field, 'CVC / CVV must be 3 or 4 digits.');
                 } else {
                     setFieldError(field, '');
                 }
             });
 
+            // Confirm password match
             var password = form.querySelector('input[name="password"]');
-            var confirmation = form.querySelector('input[name="confirm_password"]');
-
-            if (
-                password &&
-                confirmation &&
-                password.value !== confirmation.value
-            ) {
-                setFieldError(confirmation, 'Passwords do not match.');
-                valid = false;
-                if (!firstInvalid) firstInvalid = confirmation;
+            var confirm  = form.querySelector('input[name="confirm_password"]');
+            if (password && confirm && password.value !== confirm.value) {
+                markInvalid(confirm, 'Passwords do not match.');
             }
 
             if (!valid) {
@@ -242,19 +180,16 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            var submitButton = form.querySelector('[data-loading-text]');
-            if (submitButton) {
-                submitButton.disabled = true;
-                submitButton.innerHTML =
-                    '<span class="spinner"></span> ' +
-                    submitButton.getAttribute('data-loading-text');
+            var submitBtn = form.querySelector('[data-loading-text]');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = submitBtn.getAttribute('data-loading-text');
             }
         });
     });
 
-    // Keep the selected payment option visually in sync with its radio input.
+    // 4. Highlight selected payment method card on checkout page
     var paymentRadios = document.querySelectorAll('input[name="payment_method"]');
-
     if (paymentRadios.length > 0) {
         function syncPaymentCards() {
             document.querySelectorAll('.payment-option-card').forEach(function (card) {
@@ -262,11 +197,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 card.classList.toggle('is-selected', !!(radio && radio.checked));
             });
         }
-
         paymentRadios.forEach(function (radio) {
             radio.addEventListener('change', syncPaymentCards);
         });
-
         syncPaymentCards();
     }
 });

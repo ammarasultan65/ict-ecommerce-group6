@@ -180,30 +180,38 @@ $gallery_images = [
 
                 <!-- Quantity + Add to Cart + Wishlist -->
                 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px;">
-                    <input type="number" id="detailQtyInput" class="form-input" value="1" min="1" max="<?php echo max(1, (int)$product['stock']); ?>" style="width:78px;text-align:center;" aria-label="Quantity">
+                    <form action="<?php echo BASE_URL; ?>/cart.php" method="POST" style="display:flex;flex:1 1 250px;gap:12px;align-items:center;">
+                        <input type="hidden" name="cart_action" value="add">
+                        <input type="hidden" name="product_id" value="<?php echo $product_id; ?>">
+                        <input type="hidden" name="size" id="detailSizeInput" value="50ml">
+                        <input type="hidden" name="return_to" value="<?php echo e($current_url); ?>">
+                        <input type="hidden" name="open_bag" value="1">
+                        <input type="number" name="quantity" id="detailQtyInput" class="form-input" value="1" min="1" max="<?php echo max(1, (int)$product['stock']); ?>" style="width:78px;text-align:center;" aria-label="Quantity">
 
-                    <?php if ((int)$product['stock'] > 0): ?>
-                        <button type="button"
-                                id="detailAddToCartBtn"
-                                class="btn btn-burgundy add-to-cart-btn"
-                                style="flex:1 1 175px;min-width:0;"
-                                data-product-id="<?php echo $product_id; ?>"
-                                data-size="50ml">
-                            ADD TO CART
+                        <?php if ((int)$product['stock'] > 0): ?>
+                            <button type="submit"
+                                    id="detailAddToCartBtn"
+                                    class="btn btn-burgundy"
+                                    style="flex:1 1 175px;min-width:0;">
+                                ADD TO CART
+                            </button>
+                        <?php else: ?>
+                            <button type="button" class="btn btn-outline" disabled style="flex:1;opacity:0.55;">OUT OF STOCK</button>
+                        <?php endif; ?>
+                    </form>
+
+                    <form action="<?php echo BASE_URL; ?>/wishlist.php" method="POST">
+                        <input type="hidden" name="toggle_product_id" value="<?php echo $product_id; ?>">
+                        <input type="hidden" name="return_to" value="<?php echo e($current_url); ?>">
+                        <button type="submit"
+                                class="btn btn-outline wishlist-heart-btn <?php echo $is_wished ? 'is-wishlisted' : ''; ?>"
+                                style="position:static;width:auto;height:auto;padding:12px 16px;"
+                                aria-label="Save to wishlist">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 20.5s-7.5-4.7-9.5-9.2C1 7.8 3.2 4.5 6.7 4.5c2 0 3.7 1.1 5.3 2.9 1.6-1.8 3.3-2.9 5.3-2.9 3.5 0 5.7 3.3 4.2 6.8-2 4.5-9.5 9.2-9.5 9.2z"/>
+                            </svg>
                         </button>
-                    <?php else: ?>
-                        <button type="button" class="btn btn-outline" disabled style="flex:1;opacity:0.55;">OUT OF STOCK</button>
-                    <?php endif; ?>
-
-                    <button type="button"
-                            class="btn btn-outline wishlist-heart-btn <?php echo $is_wished ? 'is-wishlisted' : ''; ?>"
-                            style="position:static;width:auto;height:auto;padding:12px 16px;"
-                            data-product-id="<?php echo $product_id; ?>"
-                            aria-label="Save to wishlist">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M12 20.5s-7.5-4.7-9.5-9.2C1 7.8 3.2 4.5 6.7 4.5c2 0 3.7 1.1 5.3 2.9 1.6-1.8 3.3-2.9 5.3-2.9 3.5 0 5.7 3.3 4.2 6.8-2 4.5-9.5 9.2-9.5 9.2z"/>
-                        </svg>
-                    </button>
+                    </form>
                 </div>
 
                 <p style="font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:22px;">
@@ -347,7 +355,14 @@ $gallery_images = [
                             </div>
                             <div class="product-card-price"><?php echo format_price($rel['price']); ?></div>
                             <div class="product-card-actions">
-                                <button type="button" class="btn btn-outline btn-block add-to-cart-btn" data-product-id="<?php echo $rid; ?>" data-size="50ml">ADD TO CART</button>
+                                <form action="<?php echo BASE_URL; ?>/cart.php" method="POST">
+                                    <input type="hidden" name="cart_action" value="add">
+                                    <input type="hidden" name="product_id" value="<?php echo $rid; ?>">
+                                    <input type="hidden" name="size" value="50ml">
+                                    <input type="hidden" name="return_to" value="<?php echo e($current_url); ?>">
+                                    <input type="hidden" name="open_bag" value="1">
+                                    <button type="submit" class="btn btn-outline btn-block">ADD TO CART</button>
+                                </form>
                             </div>
                         </div>
                     </article>

@@ -328,3 +328,14 @@ function asset_url($path) {
     }
     return BASE_URL . '/' . ltrim($path, '/');
 }
+
+/**
+ * Return a safe local redirect path inside this project.
+ */
+function safe_return_url($url, $fallback = '/index.php') {
+    $url = trim((string)$url);
+    if ($url !== '' && strpos($url, BASE_URL . '/') === 0 && strpos($url, '//') === false) {
+        return $url;
+    }
+    return BASE_URL . $fallback;
+}

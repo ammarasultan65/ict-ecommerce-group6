@@ -15,6 +15,22 @@ $page_title = isset($page_title) ? $page_title . ' | PARFUMANTO' : 'PARFUMANTO â
 $active_nav = $active_nav ?? '';
 $cart_count = get_session_cart_count();
 $wishlist_count = count(get_user_wishlist_ids($pdo));
+$current_url = $_SERVER['REQUEST_URI'] ?? (BASE_URL . '/index.php');
+
+// Load products for simple client-side search suggestions (no API needed)
+$search_products = [];
+$sp_stmt = $pdo->query('SELECT product_id, name, brand, price, image, notes, fragrance_type FROM products ORDER BY featured DESC, name ASC');
+foreach ($sp_stmt->fetchAll() as $sp) {
+    $search_products[] = [
+        'name' => $sp['name'],
+        'brand' => $sp['brand'],
+        'notes' => $sp['notes'],
+        'fragrance_type' => $sp['fragrance_type'],
+        'price_formatted' => format_price($sp['price']),
+        'image_url' => asset_url($sp['image']),
+        'url' => BASE_URL . '/product.php?id=' . (int)$sp['product_id'],
+    ];
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -223,21 +239,70 @@ $wishlist_count = count(get_user_wishlist_ids($pdo));
     <!-- =========================================================
          SLIDE-OUT CART DRAWER (Right)
          ========================================================= -->
+    <?php
+        $drawer_items = $_SESSION['cart'] ?? [];
+        $drawer_subtotal = 0.0;
+        foreach ($drawer_items as $d_item) {
+            $drawer_subtotal += (float)$d_item['price'] * (int)$d_item['quantity'];
+        }
+    ?>
     <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag" aria-hidden="true">
         <div class="cart-drawer-header">
             <h3>YOUR BAG</h3>
             <button type="button" class="icon-close-btn" id="closeCartBtn" aria-label="Close shopping bag">&times;</button>
         </div>
         <div class="cart-shipping-note" id="cartShippingNote">
-            Complimentary shipping on orders over $50.
+            <?php if ($drawer_subtotal >= 50): ?>
+                You have unlocked complimentary shipping.
+            <?php else: ?>
+                Add <?php echo format_price(50 - $drawer_subtotal); ?> more for complimentary shipping.
+            <?php endif; ?>
         </div>
         <div class="cart-drawer-body" id="cartDrawerBody">
-            <!-- Populated dynamically by js/cart.js -->
+            <?php if (empty($drawer_items)): ?>
+                <div class="cart-empty-state">
+                    <p>Your bag is currently empty.</p>
+                    <a href="<?php echo BASE_URL; ?>/shop.php" class="btn btn-outline">EXPLORE COLLECTION</a>
+                </div>
+            <?php else: ?>
+                <?php foreach ($drawer_items as $d_key => $d_item): ?>
+                    <?php
+                        $d_qty = (int)$d_item['quantity'];
+                        $d_line = (float)$d_item['price'] * $d_qty;
+                    ?>
+                    <div class="cart-drawer-item">
+                        <img src="<?php echo e($d_item['image_url']); ?>" alt="<?php echo e($d_item['name']); ?>">
+                        <div>
+                            <h4 class="cart-item-title"><?php echo e($d_item['name']); ?></h4>
+                            <div class="cart-item-meta"><?php echo e($d_item['brand']); ?> &middot; <?php echo e($d_item['size']); ?></div>
+                            <div class="cart-item-controls">
+                                <form action="<?php echo BASE_URL; ?>/cart.php" method="POST" class="qty-stepper">
+                                    <input type="hidden" name="cart_action" value="update">
+                                    <input type="hidden" name="item_key" value="<?php echo e($d_key); ?>">
+                                    <input type="hidden" name="return_to" value="<?php echo e($current_url); ?>">
+                                    <input type="hidden" name="open_bag" value="1">
+                                    <button type="submit" name="quantity" value="<?php echo max(0, $d_qty - 1); ?>" aria-label="Decrease quantity">&minus;</button>
+                                    <span><?php echo $d_qty; ?></span>
+                                    <button type="submit" name="quantity" value="<?php echo min(50, $d_qty + 1); ?>" aria-label="Increase quantity">+</button>
+                                </form>
+                                <strong><?php echo format_price($d_line); ?></strong>
+                                <form action="<?php echo BASE_URL; ?>/cart.php" method="POST">
+                                    <input type="hidden" name="cart_action" value="remove">
+                                    <input type="hidden" name="item_key" value="<?php echo e($d_key); ?>">
+                                    <input type="hidden" name="return_to" value="<?php echo e($current_url); ?>">
+                                    <input type="hidden" name="open_bag" value="1">
+                                    <button type="submit" class="cart-remove-btn">Remove</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
         </div>
-        <div class="cart-drawer-footer" id="cartDrawerFooter">
+        <div class="cart-drawer-footer" id="cartDrawerFooter"<?php echo empty($drawer_items) ? ' style="display:none;"' : ''; ?>>
             <div class="cart-subtotal-row">
                 <span>SUBTOTAL</span>
-                <strong id="cartDrawerSubtotal">$0.00</strong>
+                <strong id="cartDrawerSubtotal"><?php echo format_price($drawer_subtotal); ?></strong>
             </div>
             <p class="cart-tax-note">Complimentary gift wrapping included at checkout.</p>
             <div class="cart-drawer-actions">
@@ -246,6 +311,10 @@ $wishlist_count = count(get_user_wishlist_ids($pdo));
             </div>
         </div>
     </aside>
+
+    <script>
+        window.PARFUMANTO_PRODUCTS = <?php echo json_encode($search_products, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
+    </script>
 
     <!-- Toast Notification Container -->
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
