@@ -63,6 +63,9 @@ try {
     if (!$password_recovery_available) {
         try {
             $migration_path = __DIR__ . '/../setup/add-password-recovery.sql';
+            if (!is_readable($migration_path)) {
+            error_log('PARFUMANTO: Password recovery migration file is missing or unreadable.' );
+            }
             if (is_readable($migration_path)) {
                 $migration = file_get_contents($migration_path);
                 if ($migration !== false) {
