@@ -112,14 +112,27 @@ document.addEventListener('DOMContentLoaded', function () {
         var sliderTimer = null;
 
         function goToSlide(index) {
-            slides.forEach(function (s) { s.classList.remove('is-active'); });
-            dots.forEach(function (d) { d.classList.remove('is-active'); });
+            slides.forEach(function (s) {
+                s.classList.remove('is-active');
+                s.setAttribute('aria-hidden', 'true');
+            });
+            dots.forEach(function (d) {
+                d.classList.remove('is-active');
+                d.setAttribute('aria-pressed', 'false');
+            });
             currentSlide = (index + slides.length) % slides.length;
             slides[currentSlide].classList.add('is-active');
-            if (dots[currentSlide]) dots[currentSlide].classList.add('is-active');
+            slides[currentSlide].setAttribute('aria-hidden', 'false');
+            if (dots[currentSlide]) {
+                dots[currentSlide].classList.add('is-active');
+                dots[currentSlide].setAttribute('aria-pressed', 'true');
+            }
         }
 
         function startSlider() {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return;
+            }
             sliderTimer = setInterval(function () {
                 goToSlide(currentSlide + 1);
             }, 5500);
