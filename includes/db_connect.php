@@ -67,7 +67,11 @@ try {
                 $migration = file_get_contents($migration_path);
                 if ($migration !== false) {
                     $pdo->exec($migration);
-                    $password_recovery_available = true;
+
+                    $updatedTables = $pdo->query('SHOW TABLES')
+                    ->fetchAll(PDO::FETCH_COLUMN);
+
+                    $password_recovery_available = in_array('password_recovery', $updatedTables, true);
                 }
             }
         } catch (PDOException $exception) {
