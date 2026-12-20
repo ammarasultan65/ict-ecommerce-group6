@@ -18,6 +18,8 @@ $options = [
 
 function database_setup_error(string $message): void {
     http_response_code(503);
+    header('Cache-Control: no-store');
+    header('Retry-After: 60');
     if (basename($_SERVER['SCRIPT_NAME'] ?? '') === 'api.php') {
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(['success' => false, 'message' => $message]);
