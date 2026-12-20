@@ -4,7 +4,18 @@
  */
 
 $db_host = 'localhost';
-$db_port = 3306;
+$db_port = filter_var(
+    getenv('DB_PORT') ?: '3306',
+    FILTER_VALIDATE_INT,
+    ['options' => [
+        'min_range' => 1,
+        'max_range' => 65535
+    ]]
+);
+
+if ($db_port === false) {
+    $db_port = 3306;
+}
 $db_name = 'group6_store';
 $db_user = 'root';
 $db_pass = '';
